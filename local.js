@@ -216,7 +216,7 @@ const copies = {
       pages.push([id, { title: p.title || '', props: p.props || {}, src, md, icon: p.icon || '', list: !!p.list, cut: !!p.cut, lock: !!p.lock }]);
       if (src && !rows.has(id) && TITLES[src]) rows.set(id, { t: src, o: o++, r: { ...p.props, [TITLES[src]]: p.props?.[TITLES[src]] ?? p.title, url: LINK + id } });
     }
-    const info = [['pg', map.pg], ['pages', map.pages], ['guide', f.guide || {}], ['from', { at: f.at }]];
+    const info = [['pg', map.pg], ['pages', map.pages], ['guide', f.guide || {}], ['albo', map.albo || {}], ['from', { at: f.at }]];
     return { everything: { docs: Object.entries(f.db), rows: [...rows], pages, info }, at: f.at, me: map.me || {} };
   },
   async bring({ everything, me }) {
