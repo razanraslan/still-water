@@ -46,7 +46,7 @@ const store = (() => {
 })();
 
 const LINK = 'https://app.notion.com/p/';
-const TITLES = { tasks: 'Task', exams: 'Name', goals: 'Goal', courses: 'Course', lectures: 'Lecture', projects: 'Project', skills: 'Skill', jobs: 'Program', papers: 'Document', wins2: 'Achievement', library: 'Title', pieces: 'Piece', looks: 'Look', shop: 'Piece', moves: 'Workout', journal: 'Name', dates: 'Occasion', meals: 'Meal', money: 'Item', brand: 'Post', people: 'Name' };
+const TITLES = { tasks: 'Task', exams: 'Name', goals: 'Goal', courses: 'Course', lectures: 'Lecture', projects: 'Project', skills: 'Skill', jobs: 'Program', papers: 'Document', wins2: 'Achievement', library: 'Title', pieces: 'Piece', looks: 'Look', shop: 'Piece', moves: 'Workout', journal: 'Name', dates: 'Occasion', meals: 'Meal', money: 'Item', brand: 'Post', people: 'Name', likes: 'Saved' };
 const idOf = url => String(url || '').split('?')[0].replace(/-/g, '').slice(-32);
 const newId = () => [...crypto.getRandomValues(new Uint8Array(16))].map(b => b.toString(16).padStart(2, '0')).join('');
 const dayKey = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
