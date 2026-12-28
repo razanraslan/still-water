@@ -116,7 +116,7 @@ const order=()=>{const n=+now(),T=key(now()),k=t=>{const d=t.when?day(t.when):nu
 function today(){
  const X=!fx&&exams.find(x=>/exam|quiz|midterm/i.test(x.kind)&&key(day(x.when))==key(now())&&examEnd(x)>+now()),t=X?null:(fx&&todo.find(x=>x.id==fx.id))||todo[turn%Math.max(1,todo.length)];$('nrow').hidden=!t;$('nlabel').hidden=!t;
  if(t){$('ntitle').textContent=t.name;$('nmeta').textContent=when(t)+(t.min?`, about ${t.min} minutes`:'');$('done').disabled=busy.has(t.id);$('other').hidden=!!fx||todo.length<2}
- else if(X){$('nlabel').hidden=false;$('ntitle').textContent=X.name;$('nmeta').textContent=X.timed?`Today at ${day(X.when).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})} in your plan. Check the official time, and be there early.`:'Today. Check the official time, and be there early.'}
+ else if(X){$('nlabel').hidden=false;$('ntitle').textContent=X.name;$('nmeta').textContent=X.timed?`Today at ${day(X.when).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})}. Be there early.`:'Today. Be there early.'}
  else if(loaded.today){$('ntitle').textContent='Nothing left for today.';$('nmeta').textContent='Rest, or write down something you did.'}
  const rest=todo.filter(x=>x!=t);$('list').innerHTML=rest.slice(0,5).map(x=>`<li><button class="tick" data-done="${esc(x.id)}" aria-label="Finish ${esc(x.name)}"${busy.has(x.id)?' disabled':''}></button><span>${esc(x.name)}<small>${esc(when(x))}</small></span><button class="link" data-move="${esc(x.id)}" aria-label="Move or change ${esc(x.name)}">Move</button></li>`).join('');
  if(loaded.today)$('tmsg').textContent=rest.length>5?`${rest.length-5} more, whenever you want them.`:rest.length?'':t?'Only the one above.':'';$('movenext').hidden=!t;lighter();whole()}
