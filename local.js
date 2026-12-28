@@ -247,7 +247,13 @@ const service = {
 const ME = (() => { try { return JSON.parse(localStorage.getItem('me')) || {}; } catch { return {}; } })();
 const NAME = ME.name || '', BRAND = ME.brand || 'My shop';
 navigator.storage?.persist?.().catch(() => {});
-if ('serviceWorker' in navigator && location.protocol != 'file:') navigator.serviceWorker.register('sw.js').then(() => navigator.serviceWorker.ready).then(r => setTimeout(() => r.active?.postMessage('fill'), 6000)).catch(e => console.warn('offline', e?.message));
+if ('serviceWorker' in navigator && location.protocol != 'file:') {
+  // a new version that arrives while the app is opening is shown right away, unless something is open or being written
+  const had = navigator.serviceWorker.controller;
+  const busyNow = () => document.querySelector('dialog[open]') || [...document.querySelectorAll('input, textarea')].some(e => e == document.activeElement || (e.type != 'file' && e.type != 'date' && e.value != e.defaultValue));
+  navigator.serviceWorker.addEventListener('controllerchange', () => { if (had && performance.now() < 20000 && !busyNow()) location.reload(); }, { once: true });
+  navigator.serviceWorker.register('sw.js').then(() => navigator.serviceWorker.ready).then(r => setTimeout(() => r.active?.postMessage('fill'), 6000)).catch(e => console.warn('offline', e?.message));
+}
 
 // the planner itself starts once its pages and names are known
 let INFO = {};
