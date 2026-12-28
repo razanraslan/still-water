@@ -1,0 +1,895 @@
+{
+ "start": "2026-12-27",
+ "about": "One checked animated story a day. Use items[days since start % items.length]. verse = [surah, first, last]. hadith = record key. hadithShort is a simple summary, not the hadith text: show it with the label \"In short\". dailyHadith is a separate list of short authentic hadiths (Bukhari and Muslim only) for a hadith of the day: use dailyHadith[days % length].",
+ "items": [
+  {
+   "name": "The leper, the bald man and the blind man",
+   "icon": "🐪",
+   "video": "https://www.youtube.com/watch?v=DGDfXKlvDZ4",
+   "by": "Qabas Anime",
+   "minutes": 2,
+   "basedOn": "Bukhari 3464",
+   "basedOnLink": "https://sunnah.com/bukhari:3464",
+   "howTrue": "It follows the hadith closely. The tears and the closing words about gratitude are the film's own.",
+   "verse": [
+    14,
+    7,
+    7
+   ],
+   "hadith": "muslim:2999",
+   "hadithShort": "Everything can be good for a believer. In ease they thank Allah, in hardship they are patient, and both bring reward.",
+   "new": "When good news reached the Prophet ﷺ, he would go down in prostration to thank Allah. It is called sujud ash-shukr.",
+   "newLink": "https://sunnah.com/abudawud:2774"
+  },
+  {
+   "name": "The man who killed 99 people",
+   "icon": "🌅",
+   "video": "https://www.youtube.com/watch?v=TR4AHQlk_VI",
+   "by": "Qabas Anime",
+   "minutes": 2,
+   "basedOn": "Muslim 2766, Bukhari 3470",
+   "basedOnLink": "https://sunnah.com/muslim:2766a",
+   "howTrue": "It follows the hadith. I found no added events, only the pictures.",
+   "verse": [
+    39,
+    53,
+    53
+   ],
+   "hadith": "tirmidhi:2499",
+   "hadithShort": "Everyone makes mistakes, and the best of those who do are the ones who keep coming back to Allah.",
+   "new": "The last third of the night is a special time to ask. Allah answers those who call on Him then.",
+   "newLink": "https://sunnah.com/bukhari:1145"
+  },
+  {
+   "name": "The lamp that went out",
+   "icon": "🪔",
+   "video": "https://www.youtube.com/watch?v=5raJU6cjRMU",
+   "by": "Qabas Anime",
+   "minutes": 3,
+   "basedOn": "Bukhari 3798, Muslim 2054",
+   "basedOnLink": "https://sunnah.com/bukhari:3798",
+   "howTrue": "The story is in Bukhari and Muslim. The door to door scene, the cold hearth and the morning scene are the makers' own.",
+   "verse": [
+    59,
+    9,
+    9
+   ],
+   "hadith": "bukhari:13",
+   "hadithShort": "Faith isn't complete until you want for others the good you want for yourself.",
+   "new": "The people of Madinah who welcomed the Muslims from Makkah are called the Ansar, which means the helpers.",
+   "newLink": "https://quran.com/59/9"
+  },
+  {
+   "name": "The mother who lost her child",
+   "icon": "🤍",
+   "video": "https://www.youtube.com/watch?v=Ya99N4Pgfus",
+   "by": "Qabas Anime",
+   "minutes": 3,
+   "basedOn": "Bukhari 5999 and 6000",
+   "basedOnLink": "https://sunnah.com/bukhari:5999",
+   "howTrue": "The mother, the child and the Prophet's ﷺ words are in Bukhari. The blue blanket and the old woman are the makers' own.",
+   "verse": [
+    2,
+    186,
+    186
+   ],
+   "hadith": "bukhari:6000",
+   "hadithShort": "Allah made mercy in a hundred parts and sent only one to earth. Every kindness you have ever seen comes from that one part.",
+   "new": "The Quran has 114 surahs. Surah At-Tawbah is the only one that doesn't open with Bismillah, and Surah An-Naml has it a second time inside.",
+   "newLink": "https://quran.com/27/30"
+  },
+  {
+   "name": "The jar of gold",
+   "icon": "🏺",
+   "video": "https://www.youtube.com/watch?v=xwmW9J_39oI",
+   "by": "Qabas Anime",
+   "minutes": 5,
+   "basedOn": "Bukhari 3472",
+   "basedOnLink": "https://sunnah.com/bukhari:3472",
+   "howTrue": "The story is in Bukhari. The field, the moment of temptation and the last coin in a poor man's bowl are the makers' own.",
+   "verse": [
+    65,
+    3,
+    3
+   ],
+   "hadith": "bukhari:2079",
+   "hadithShort": "When a buyer and seller are honest, their deal is blessed. When they lie or hide a fault, the blessing goes.",
+   "new": "The longest verse in the Quran isn't a story. It is about writing down debts fairly, with witnesses.",
+   "newLink": "https://quran.com/2/282"
+  },
+  {
+   "name": "The people of the cave",
+   "icon": "⛰️",
+   "video": "https://www.youtube.com/watch?v=I0tInZyQmgc",
+   "by": "Qabas Anime",
+   "minutes": 9,
+   "basedOn": "Quran 18:9-26",
+   "basedOnLink": "https://quran.com/18/9-26",
+   "howTrue": "The youths, the cave, the dog, the long sleep and the silver coins are in the Quran. The idol festival, the meeting under the tree, the king's threats and the chases are storytelling.",
+   "verse": [
+    18,
+    10,
+    10
+   ],
+   "hadith": "muslim:809a",
+   "hadithShort": "Whoever memorizes the first ten verses of Surah Al-Kahf is protected from the Dajjal.",
+   "new": "Nobody knows for sure how many they were. The Quran mentions people guessing three, five or seven, then says that Allah knows best.",
+   "newLink": "https://quran.com/18/22"
+  },
+  {
+   "name": "The thief who taught Ayat al-Kursi",
+   "icon": "🌙",
+   "video": "https://www.youtube.com/watch?v=aQLZxzLN7ZQ",
+   "by": "Qabas Anime",
+   "minutes": 6,
+   "basedOn": "Bukhari 2311",
+   "basedOnLink": "https://sunnah.com/bukhari:2311",
+   "howTrue": "The three nights and the ending are in Bukhari. The rooftop chase and the cat are the makers' own.",
+   "verse": [
+    2,
+    255,
+    255
+   ],
+   "hadith": "muslim:810",
+   "hadithShort": "The Prophet ﷺ asked Ubayy which verse of the Quran is the greatest. Ubayy answered with Ayat al-Kursi, and the Prophet ﷺ was happy with his knowledge.",
+   "new": "The Prophet's ﷺ bedtime habit: he recited Al-Ikhlas, Al-Falaq and An-Nas into his cupped hands, wiped them over his body, and did it three times.",
+   "newLink": "https://sunnah.com/bukhari:5017"
+  },
+  {
+   "name": "The weeping tree",
+   "icon": "🌴",
+   "video": "https://www.youtube.com/watch?v=zbCmCV0vdXc",
+   "by": "Yaqeen Institute",
+   "minutes": 1,
+   "basedOn": "Bukhari 3583 and 3584",
+   "basedOnLink": "https://sunnah.com/bukhari:3583",
+   "howTrue": "The crying trunk is in Bukhari. The video also says the mosque shook and that people wept. Those two reports were not checked.",
+   "verse": [
+    94,
+    5,
+    6
+   ],
+   "hadith": "bukhari:6464",
+   "hadithShort": "The deeds Allah loves most are the steady ones, even if they are small.",
+   "new": "A du'a from Prophet Musa before something hard: My Lord, reassure my heart for me, and ease my task for me.",
+   "newLink": "https://quran.com/20/25-26"
+  },
+  {
+   "name": "Three men trapped in a cave",
+   "icon": "🪨",
+   "video": "https://www.youtube.com/watch?v=vSg16ppI4tw",
+   "by": "Qabas Anime",
+   "minutes": 2,
+   "basedOn": "Muslim 2743, Bukhari 2272",
+   "basedOnLink": "https://sunnah.com/muslim:2743a",
+   "howTrue": "The story is in Muslim and Bukhari. One small difference: the video says 100 dinars, and Bukhari 2272 says 120.",
+   "verse": [
+    2,
+    286,
+    286
+   ],
+   "hadith": "bukhari:5971",
+   "hadithShort": "A man asked who most deserves his good company. The answer was your mother, three times, and then your father.",
+   "new": "A du'a made between the adhan and the iqamah is not turned away, so those few minutes are a lovely time to ask.",
+   "newLink": "https://sunnah.com/tirmidhi:212"
+  },
+  {
+   "name": "The man who borrowed 1,000 dinars",
+   "icon": "🌊",
+   "video": "https://www.youtube.com/watch?v=zeRp7TdzKVw",
+   "by": "Qabas Anime",
+   "minutes": 2,
+   "basedOn": "Bukhari 2291",
+   "basedOnLink": "https://sunnah.com/bukhari:2291",
+   "howTrue": "It follows Bukhari closely. The last line about trust crossing the waves is the film's lesson.",
+   "verse": [
+    3,
+    173,
+    173
+   ],
+   "hadith": "bukhari:6369",
+   "hadithShort": "The Prophet ﷺ used to ask Allah to protect him from worry, grief, laziness and the weight of debt.",
+   "new": "The five daily prayers were given on the night journey, Isra and Mi'raj.",
+   "newLink": "https://sunnah.com/bukhari:349"
+  },
+  {
+   "name": "The race of Abu Bakr and Umar",
+   "icon": "🏃",
+   "video": "https://www.youtube.com/watch?v=rA99MmMYZZY",
+   "by": "Qabas Anime",
+   "minutes": 3,
+   "basedOn": "Tirmidhi 3675 (hasan)",
+   "basedOnLink": "https://sunnah.com/tirmidhi:3675",
+   "howTrue": "The story is in Tirmidhi, graded hasan (good) by al-Albani. The small opening memories and the dates are the makers' own.",
+   "verse": [
+    23,
+    61,
+    61
+   ],
+   "hadith": "bukhari:6406",
+   "hadithShort": "Two phrases that are light on the tongue, heavy on the scale and loved by Allah: subhan Allahi wa bihamdihi, subhan Allahil-Azim.",
+   "new": "Abu Bakr is the companion in the cave with the Prophet ﷺ during the hijrah. The Quran mentions him there without his name.",
+   "newLink": "https://quran.com/9/40"
+  },
+  {
+   "name": "The captive chief",
+   "icon": "🕊️",
+   "video": "https://www.youtube.com/watch?v=ML9YcAs4S00",
+   "by": "Qabas Anime",
+   "minutes": 6,
+   "basedOn": "Bukhari 4372",
+   "basedOnLink": "https://sunnah.com/bukhari:4372",
+   "howTrue": "Thumama's capture, his three answers and his Islam are in Bukhari. The camel's milk and the hunger of Quraysh come from biography books. The opening messenger, the ring and the dove are the makers' own.",
+   "verse": [
+    41,
+    34,
+    34
+   ],
+   "hadith": "bukhari:6114",
+   "hadithShort": "Real strength isn't winning a fight, it's controlling yourself when you are angry.",
+   "new": "Nobody forced Thumama. He was set free first and chose Islam after, which fits the verse: there is no compulsion in religion.",
+   "newLink": "https://quran.com/2/256"
+  },
+  {
+   "name": "The man who died for 100 years",
+   "icon": "🍇",
+   "video": "https://www.youtube.com/watch?v=O9DGeOwQ_TM",
+   "by": "Qabas Anime",
+   "minutes": 6,
+   "basedOn": "Quran 2:259",
+   "basedOnLink": "https://quran.com/2/259",
+   "howTrue": "The ruined town, the hundred years, the fresh food and the donkey are in the Quran. The figs and grapes, the seventy years and the wind come from commentaries.",
+   "verse": [
+    2,
+    259,
+    259
+   ],
+   "hadith": "bukhari:935",
+   "hadithShort": "Every Friday has a short time when a du'a made in prayer is answered.",
+   "new": "The Quran never names this man. The film says many scholars think he was Uzayr, and that is an opinion, not something the verse says.",
+   "newLink": "https://quran.com/2/259"
+  },
+  {
+   "name": "Ibrahim and the fire",
+   "icon": "🔥",
+   "video": "https://www.youtube.com/watch?v=XETg6vJ7qGY",
+   "by": "Qabas Anime",
+   "minutes": 5,
+   "basedOn": "Quran 21:51-70, Bukhari 4563",
+   "basedOnLink": "https://quran.com/21/51-70",
+   "howTrue": "The idols, the questions and the fire are in the Quran, and his words in the fire are in Bukhari. What the film marks with \"it is told\", like the catapult and Jibril in mid-air, comes from early reports.",
+   "verse": [
+    21,
+    69,
+    69
+   ],
+   "hadith": "bukhari:4563",
+   "hadithShort": "Ibrahim said \"Allah is enough for us\" when he was thrown into the fire, and Muhammad ﷺ said it when people warned him of an army.",
+   "new": "Ibrahim later raised the foundations of the Kaaba with his son Ismail, and the Quran keeps the du'a they made while building it.",
+   "newLink": "https://quran.com/2/127"
+  },
+  {
+   "name": "The man who gave charity three nights",
+   "icon": "🤲",
+   "video": "https://www.youtube.com/watch?v=WPJEoDLD86A",
+   "by": "Qabas Anime",
+   "minutes": 5,
+   "basedOn": "Bukhari 1421",
+   "basedOnLink": "https://sunnah.com/bukhari:1421",
+   "howTrue": "The three gifts and the answer he received are in Bukhari. How each person looked is the film's storytelling.",
+   "verse": [
+    2,
+    274,
+    274
+   ],
+   "hadith": "muslim:2564c",
+   "hadithShort": "Allah doesn't look at your appearance or your money. He looks at your heart and what you do.",
+   "new": "Seven kinds of people are promised Allah's shade on the Day of Judgement. One gives so secretly that their left hand doesn't know what the right hand gave.",
+   "newLink": "https://sunnah.com/bukhari:660"
+  },
+  {
+   "name": "Umar and the man from Yemen",
+   "icon": "🧥",
+   "video": "https://www.youtube.com/watch?v=o0U26voAn9Q",
+   "by": "Qabas Anime",
+   "minutes": 17,
+   "basedOn": "Muslim 2542",
+   "basedOnLink": "https://sunnah.com/muslim:2542c",
+   "howTrue": "Real. Umar's search for Uways is in Sahih Muslim, and his care for his mother is why he was honoured. The film says \"it is said\" for two details it found elsewhere, and it adds its own scenes.",
+   "verse": [
+    49,
+    13,
+    13
+   ],
+   "hadith": "bukhari:5986",
+   "hadithShort": "Keep good ties with your family. It brings more in your provision and a longer life.",
+   "new": "Uways never met the Prophet ﷺ, yet the Prophet called him the best of the generation after the Companions.",
+   "newLink": "https://sunnah.com/muslim:2542b"
+  },
+  {
+   "name": "The judgment of Prophet Sulaiman",
+   "icon": "⚖️",
+   "video": "https://www.youtube.com/watch?v=iHWr8WGUCaU",
+   "by": "Qabas Anime",
+   "minutes": 9,
+   "basedOn": "Bukhari 3427, Quran 21:78-79",
+   "basedOnLink": "https://sunnah.com/bukhari:3427",
+   "howTrue": "Real. The two mothers are in Bukhari and Muslim. The case of the field is in the Quran, and its details come from the scholar Ibn Kathir.",
+   "verse": [
+    21,
+    79,
+    79
+   ],
+   "hadith": "bukhari:2447",
+   "hadithShort": "Treating people unfairly turns into darkness on the Day of Resurrection.",
+   "new": "Sulaiman and his father Dawud were both prophets, and the Quran says Allah gave each of them good judgment.",
+   "newLink": "https://quran.com/21/79"
+  },
+  {
+   "name": "The she-camel of Prophet Salih",
+   "icon": "🐪",
+   "video": "https://www.youtube.com/watch?v=RxMAS1KIdM8",
+   "by": "Qabas Anime",
+   "minutes": 17,
+   "basedOn": "Quran 7:73-79, 11:61-68, 26:141-159, 91:11-15",
+   "basedOnLink": "https://quran.com/26/141-159",
+   "howTrue": "Real. The camel, the warning and the punishment are in the Quran. How she came out of the rock, the names and the calf's cry are old reports, and the film marks them with \"it is said\".",
+   "verse": [
+    26,
+    155,
+    156
+   ],
+   "hadith": "bukhari:6013",
+   "hadithShort": "Whoever is not merciful to others will not be shown mercy.",
+   "new": "The people of Salih are called Thamud. The Quran says they carved homes in the mountains.",
+   "newLink": "https://quran.com/7/74"
+  },
+  {
+   "name": "The boy who faced the giant",
+   "icon": "🪨",
+   "video": "https://www.youtube.com/watch?v=8eCnnH5ebIw",
+   "by": "Qabas Anime",
+   "minutes": 19,
+   "basedOn": "Quran 2:246-251",
+   "basedOnLink": "https://quran.com/2/246-251",
+   "howTrue": "Real. The army, the river test and Dawud defeating Jalut are in the Quran. How the fight went, the stones and the king's promise are old reports, not certain.",
+   "verse": [
+    2,
+    250,
+    250
+   ],
+   "hadith": "muslim:2664",
+   "hadithShort": "A strong believer is better and more loved by Allah than a weak one, and there is good in both. Go after what helps you, ask Allah, and do not give up.",
+   "new": "The small army that crossed the river had a little over 310 people, the same number as the Muslims at Badr.",
+   "newLink": "https://sunnah.com/bukhari:3957"
+  },
+  {
+   "name": "The man who came running",
+   "icon": "🏃",
+   "video": "https://www.youtube.com/watch?v=iUYjv4frHio",
+   "by": "Qabas Anime",
+   "minutes": 14,
+   "basedOn": "Quran 36:13-29",
+   "basedOnLink": "https://quran.com/36/13-29",
+   "howTrue": "Real. The three messengers, the man and his words from Paradise are in the Quran. His name Habib, his job and his illness are old reports. The school scene is the film's.",
+   "verse": [
+    36,
+    26,
+    27
+   ],
+   "hadith": "bukhari:6011",
+   "hadithShort": "Believers are like one body. When one part hurts, the whole body stays awake with it.",
+   "new": "Even after his people killed him, this man wished they could know how good his Lord had been to him.",
+   "newLink": "https://quran.com/36/26-27"
+  },
+  {
+   "name": "The sacrifice of Prophet Ibrahim",
+   "icon": "🐏",
+   "video": "https://www.youtube.com/watch?v=H4zskn9Mr_8",
+   "by": "Qabas Anime",
+   "minutes": 14,
+   "basedOn": "Quran 37:99-111",
+   "basedOnLink": "https://quran.com/37/99-111",
+   "howTrue": "Real. The dream, the son's answer and the ram are in the Quran. Satan and the pebbles, and details about the shirt and the ram, are reports from Ibn Abbas.",
+   "verse": [
+    37,
+    106,
+    107
+   ],
+   "hadith": "bukhari:1",
+   "hadithShort": "Actions are judged by their intentions, and each person gets what they intended.",
+   "new": "Eid al-Adha remembers this story. The son said: my father, do as you are commanded, and you will find me patient.",
+   "newLink": "https://quran.com/37/102"
+  },
+  {
+   "name": "The king who said \"I give life\"",
+   "icon": "👑",
+   "video": "https://www.youtube.com/watch?v=uiC7MqzV39I",
+   "by": "Qabas Anime",
+   "minutes": 8,
+   "basedOn": "Quran 2:258",
+   "basedOnLink": "https://quran.com/2/258",
+   "howTrue": "Real. The debate and Ibrahim's answer about the sun are in the Quran. The king's name Namrud, the sand that became food and the mosquito are old reports, not certain.",
+   "verse": [
+    3,
+    26,
+    26
+   ],
+   "hadith": "bukhari:6446",
+   "hadithShort": "Being rich is not about owning a lot. Being rich is a heart that has enough.",
+   "new": "Ibrahim won the debate with one sentence: Allah brings the sun from the east, so bring it from the west.",
+   "newLink": "https://quran.com/2/258"
+  },
+  {
+   "name": "The man who met the Dajjal",
+   "icon": "🏝️",
+   "video": "https://www.youtube.com/watch?v=HKhFWIZ2o5M",
+   "by": "Qabas Anime",
+   "minutes": 8,
+   "basedOn": "Muslim 2942",
+   "basedOnLink": "https://sunnah.com/muslim:2942a",
+   "howTrue": "Real. Tamim ad-Dari told this to the Prophet ﷺ, who told it to the people, in Sahih Muslim. The pictures are the film's imagination.",
+   "verse": [
+    18,
+    1,
+    1
+   ],
+   "hadith": "bukhari:6488",
+   "hadithShort": "Paradise is closer to you than the strap of your shoe, and so is the Fire.",
+   "new": "In his prayer, the Prophet ﷺ used to ask Allah to protect him from the trial of the Dajjal.",
+   "newLink": "https://sunnah.com/bukhari:832"
+  },
+  {
+   "name": "The story of Bilal",
+   "icon": "📣",
+   "video": "https://www.youtube.com/watch?v=7p3d_-d16LE",
+   "by": "Qabas Anime",
+   "minutes": 18,
+   "basedOn": "Ibn Majah 150, Bukhari 3754, 1149",
+   "basedOnLink": "https://sunnah.com/ibnmajah:150",
+   "howTrue": "Mostly from hadith. His torture is in Ibn Majah (graded good), and his steps in Paradise are in Bukhari. The call from the roof of the Kaaba and his last words come from history books.",
+   "verse": [
+    41,
+    33,
+    33
+   ],
+   "hadith": "bukhari:2472",
+   "hadithShort": "A man moved a thorny branch off the road. Allah thanked him for it and forgave him.",
+   "new": "The Prophet ﷺ heard Bilal's footsteps in Paradise. Bilal's habit was to pray a little after every wudu.",
+   "newLink": "https://sunnah.com/bukhari:1149"
+  },
+  {
+   "name": "The patience of Prophet Ayyub",
+   "icon": "🌿",
+   "video": "https://www.youtube.com/watch?v=I42OOxyFR3Q",
+   "by": "Qabas Anime",
+   "minutes": 12,
+   "basedOn": "Quran 21:83-84, 38:41-44",
+   "basedOnLink": "https://quran.com/38/41-44",
+   "howTrue": "Real. His illness, his du'a and his healing are in the Quran. The eighteen years come from another hadith, and his wife's braids and the hundred lashes are told by scholars as \"it is said\".",
+   "verse": [
+    21,
+    83,
+    84
+   ],
+   "hadith": "bukhari:5641",
+   "hadithShort": "No tiredness, illness, worry or sadness touches a Muslim, not even a thorn, without Allah wiping away some sins for it.",
+   "new": "Allah healed Ayyub with water: he struck the ground with his foot, and a cool spring came out to wash with and drink.",
+   "newLink": "https://quran.com/38/42"
+  },
+  {
+   "name": "The woman who tried to poison the Prophet",
+   "icon": "🍖",
+   "video": "https://www.youtube.com/watch?v=oj3WgjwdhSw",
+   "by": "Qabas Anime",
+   "minutes": 5,
+   "basedOn": "Muslim 2190, Bukhari 2617",
+   "basedOnLink": "https://sunnah.com/bukhari:2617",
+   "howTrue": "Real. The poisoned meat, and the Prophet ﷺ not having her killed for it, are in Bukhari and Muslim. That the meat spoke comes from Abu Dawud, and the film dramatizes it.",
+   "verse": [
+    5,
+    67,
+    67
+   ],
+   "hadith": "bukhari:6116",
+   "hadithShort": "A man asked for advice again and again. Each time the answer was: do not get angry.",
+   "new": "Allah promised in the Quran to protect the Prophet ﷺ from people.",
+   "newLink": "https://quran.com/5/67"
+  },
+  {
+   "name": "Prophet Yunus and the whale",
+   "icon": "🐋",
+   "video": "https://www.youtube.com/watch?v=wd7_BB6LcEI",
+   "by": "Qabas Anime",
+   "minutes": 11,
+   "basedOn": "Quran 37:139-148, 21:87-88",
+   "basedOnLink": "https://quran.com/37/139-148",
+   "howTrue": "Real. The ship, the lots, the whale and his du'a are in the Quran. The talk on the ship, the bottom of the sea and the goat are old reports or the film's own.",
+   "verse": [
+    21,
+    87,
+    88
+   ],
+   "hadith": "tirmidhi:3505",
+   "hadithShort": "The du'a Yunus made inside the whale is answered for any Muslim who calls Allah with it.",
+   "new": "Yunus's people are special in the Quran: a whole town believed, and the punishment was taken away from them.",
+   "newLink": "https://quran.com/10/98"
+  },
+  {
+   "name": "The death of Prophet Sulaiman",
+   "icon": "🪵",
+   "video": "https://www.youtube.com/watch?v=stTYTK1JgN0",
+   "by": "Qabas Anime",
+   "minutes": 5,
+   "basedOn": "Quran 34:12-14",
+   "basedOnLink": "https://quran.com/34/12-14",
+   "howTrue": "The Quran tells it in one verse: he died leaning on his staff, and a small creature ate the staff. \"Almost a year\" comes from the commentators. The terrace, the horse and the explorer are the film's.",
+   "verse": [
+    34,
+    14,
+    14
+   ],
+   "hadith": "bukhari:6412",
+   "hadithShort": "Two blessings many people waste: good health and free time.",
+   "new": "This story shows that the jinn do not know the unseen. They kept working because they did not know he had died.",
+   "newLink": "https://quran.com/34/14"
+  },
+  {
+   "name": "Prophet Nuh and the ark",
+   "icon": "🚢",
+   "video": "https://www.youtube.com/watch?v=dK9FJu48D_c",
+   "by": "Qabas Anime",
+   "minutes": 13,
+   "basedOn": "Quran 11:25-48, 71:1-28",
+   "basedOnLink": "https://quran.com/11/25-48",
+   "howTrue": "Real. The ark, the flood and his son are in the Quran. \"Eighty people\" is an old report, and small scenes such as the girl at the oven are the film's.",
+   "verse": [
+    11,
+    41,
+    41
+   ],
+   "hadith": "bukhari:6307",
+   "hadithShort": "The Prophet ﷺ asked Allah for forgiveness more than seventy times a day.",
+   "new": "Nuh called his people for 950 years, and he told them to ask forgiveness because Allah forgives again and again.",
+   "newLink": "https://quran.com/29/14"
+  },
+  {
+   "name": "The men who demanded to see Allah",
+   "icon": "⛰️",
+   "video": "https://www.youtube.com/watch?v=swmRrNm89ww",
+   "by": "Qabas Anime",
+   "minutes": 9,
+   "basedOn": "Quran 7:142-155, 2:55-56",
+   "basedOnLink": "https://quran.com/7/142-155",
+   "howTrue": "Real. Musa's request, the mountain and the seventy men are in the Quran. The cloud and why they went come from Ibn Kathir, and the talking is the film's.",
+   "verse": [
+    7,
+    143,
+    143
+   ],
+   "hadith": "bukhari:574",
+   "hadithShort": "Whoever prays the two cool prayers, Fajr and Asr, will enter Paradise.",
+   "new": "The believers will see their Lord in the next life, as clearly as the full moon on a clear night.",
+   "newLink": "https://sunnah.com/bukhari:554"
+  },
+  {
+   "name": "The first murder: the two sons of Adam",
+   "icon": "🐦‍⬛",
+   "video": "https://www.youtube.com/watch?v=SzQ2tGf_oMI",
+   "by": "Qabas Anime",
+   "minutes": 7,
+   "basedOn": "Quran 5:27-32, Bukhari 3335",
+   "basedOnLink": "https://quran.com/5/27-32",
+   "howTrue": "Real. The two offerings, the murder and the crow are in the Quran. The names Cain and Abel, the fire and carrying the body come from old reports.",
+   "verse": [
+    5,
+    32,
+    32
+   ],
+   "hadith": "bukhari:6058",
+   "hadithShort": "Among the worst people are the two-faced: one face for these people and another face for those.",
+   "new": "A crow taught the first burial: it scratched the ground to show him how to cover his brother.",
+   "newLink": "https://quran.com/5/31"
+  },
+  {
+   "name": "Dhul-Qarnayn and the great wall",
+   "icon": "🧱",
+   "video": "https://www.youtube.com/watch?v=2A-dgdDH0jc",
+   "by": "Qabas Anime",
+   "minutes": 10,
+   "basedOn": "Quran 18:83-99",
+   "basedOnLink": "https://quran.com/18/83-99",
+   "howTrue": "Real. His journeys and the wall of iron and copper are in the Quran. The daily digging is in Tirmidhi and Ibn Majah, and Ibn Kathir doubted its wording.",
+   "verse": [
+    18,
+    98,
+    98
+   ],
+   "hadith": "bukhari:2446",
+   "hadithShort": "Believers are like a building: each part holds up the others.",
+   "new": "He refused payment for the wall. He said that what his Lord had given him was better.",
+   "newLink": "https://quran.com/18/95"
+  },
+  {
+   "name": "The army of the elephant",
+   "icon": "🐘",
+   "video": "https://www.youtube.com/watch?v=WWhw0BZH4lA",
+   "by": "Qabas Anime",
+   "minutes": 17,
+   "basedOn": "Quran 105:1-5",
+   "basedOnLink": "https://quran.com/105",
+   "howTrue": "The Quran tells it in five short verses: the army, the birds and the stones. The names and the long story come from history books, not from hadith.",
+   "verse": [
+    105,
+    1,
+    5
+   ],
+   "hadith": "bukhari:6005",
+   "hadithShort": "The one who cares for an orphan will be as close to the Prophet ﷺ in Paradise as two fingers side by side.",
+   "new": "The Prophet ﷺ was an orphan himself, and Allah reminded him of it: did He not find you an orphan and shelter you?",
+   "newLink": "https://quran.com/93/6"
+  },
+  {
+   "name": "Musa and the man who knew more",
+   "icon": "🐟",
+   "video": "https://www.youtube.com/watch?v=vgt1DrtXzLI",
+   "by": "Qabas Anime",
+   "minutes": 12,
+   "basedOn": "Quran 18:60-82, Bukhari 4725",
+   "basedOnLink": "https://quran.com/18/60-82",
+   "howTrue": "Real. The fish, the boat, the boy and the wall are in the Quran, and the Prophet ﷺ told the story in Bukhari and Muslim. The pictures are the film's.",
+   "verse": [
+    18,
+    66,
+    66
+   ],
+   "hadith": "muslim:2699a",
+   "hadithShort": "Whoever takes a path looking for knowledge, Allah makes a path to Paradise easy for them.",
+   "new": "The Prophet ﷺ said he wished Musa had been more patient, so that we could have heard more of their story.",
+   "newLink": "https://sunnah.com/bukhari:122"
+  },
+  {
+   "name": "Pharaoh's magicians",
+   "icon": "🪄",
+   "video": "https://www.youtube.com/watch?v=15wkuJf18pM",
+   "by": "Qabas Anime",
+   "minutes": 9,
+   "basedOn": "Quran 20:56-76, 7:103-126, 26:34-51",
+   "basedOnLink": "https://quran.com/20/56-76",
+   "howTrue": "Real. The contest, their sudden faith and their answer to Pharaoh are in the Quran. Seeing their homes in Paradise is an old report, and extra talking is the film's.",
+   "verse": [
+    20,
+    72,
+    73
+   ],
+   "hadith": "bukhari:6168",
+   "hadithShort": "Everyone will be with the ones they love.",
+   "new": "They were disbelievers in the morning when they came for a reward, and the same day they fell down in prostration.",
+   "newLink": "https://quran.com/20/70"
+  },
+  {
+   "name": "The Sabbath trap",
+   "icon": "🎣",
+   "video": "https://www.youtube.com/watch?v=hSyq_dJ6juQ",
+   "by": "Qabas Anime",
+   "minutes": 5,
+   "basedOn": "Quran 7:163-166, 2:65-66",
+   "basedOnLink": "https://quran.com/7/163-166",
+   "howTrue": "Real. The town by the sea, the fish and the punishment are in the Quran. How they trapped the fish comes from Ibn Kathir, and the two brothers are the film's.",
+   "verse": [
+    7,
+    164,
+    164
+   ],
+   "hadith": "bukhari:6021",
+   "hadithShort": "Every good deed is charity.",
+   "new": "There were three groups: those who broke the rule, those who warned them, and those who asked why bother. Allah saved those who warned.",
+   "newLink": "https://quran.com/7/165"
+  },
+  {
+   "name": "The worshipper and the sinner",
+   "icon": "🚪",
+   "video": "https://www.youtube.com/watch?v=OmQl-_Et78w",
+   "by": "Qabas Anime",
+   "minutes": 6,
+   "basedOn": "Abu Dawud 4901, Muslim 2621",
+   "basedOnLink": "https://sunnah.com/abudawud:4901",
+   "howTrue": "Real. The two men are in Abu Dawud, graded authentic by al-Albani, with a similar hadith in Muslim. The scenes and the plea are the film's.",
+   "verse": [
+    4,
+    110,
+    110
+   ],
+   "hadith": "bukhari:6018",
+   "hadithShort": "If you believe in Allah and the Last Day, say something good or stay quiet.",
+   "new": "Never tell someone that Allah will not forgive them. A man who swore it lost his own good deeds.",
+   "newLink": "https://sunnah.com/muslim:2621"
+  },
+  {
+   "name": "Prophet Isa, son of Maryam",
+   "icon": "🌴",
+   "video": "https://www.youtube.com/watch?v=lI00VGPhldU",
+   "by": "Qabas Anime",
+   "minutes": 32,
+   "basedOn": "Quran 19:16-36, 3:42-55, 4:157-158",
+   "basedOnLink": "https://quran.com/19/16-36",
+   "howTrue": "Real. His birth, his miracles and being raised to Allah are in the Quran. The young man who took his place is a report from Ibn Abbas. The last part is the film's own talk about Christian belief.",
+   "verse": [
+    3,
+    45,
+    45
+   ],
+   "hadith": "bukhari:3435",
+   "hadithShort": "Whoever believes that Allah is One, that Muhammad ﷺ is His messenger, that Isa is His servant and messenger, and in Paradise and the Fire, will enter Paradise.",
+   "new": "Maryam is the only woman called by her name in the Quran, and Surah 19 is named after her.",
+   "newLink": "https://quran.com/19/16"
+  },
+  {
+   "name": "The cow that exposed a killer",
+   "icon": "🐄",
+   "video": "https://www.youtube.com/watch?v=lSryj49Bm-o",
+   "by": "Qabas Anime",
+   "minutes": 13,
+   "basedOn": "Quran 2:67-74",
+   "basedOnLink": "https://quran.com/2/67-74",
+   "howTrue": "Real. The murder, the cow and the dead man coming back are in the Quran. That the killer was a nephew, and the kind son who owned the cow, are old reports that nobody can confirm.",
+   "verse": [
+    2,
+    74,
+    74
+   ],
+   "hadith": "bukhari:6125",
+   "hadithShort": "Make things easy for people, not hard. Calm them, and do not push them away.",
+   "new": "Surah al-Baqarah, \"The Cow\", takes its name from this story. It is the longest surah in the Quran.",
+   "newLink": "https://quran.com/2/67"
+  },
+  {
+   "name": "The boy and the king",
+   "icon": "🏹",
+   "video": "https://www.youtube.com/watch?v=194WA-dq7ww",
+   "by": "Qabas Anime",
+   "minutes": 8,
+   "basedOn": "Muslim 3005, Quran 85:4-8",
+   "basedOnLink": "https://sunnah.com/muslim:3005",
+   "howTrue": "Real. The Prophet ﷺ told this story in Sahih Muslim, and it is linked to the people of the ditch in the Quran. The frightened boys in the first scene are the film's.",
+   "verse": [
+    85,
+    11,
+    11
+   ],
+   "hadith": "bukhari:5645",
+   "hadithShort": "When Allah wants good for someone, He tests them.",
+   "new": "Surah al-Buruj speaks about the people of the ditch, whose only \"crime\" was believing in Allah.",
+   "newLink": "https://quran.com/85/8"
+  },
+  {
+   "name": "Juraij and his mother's call",
+   "icon": "🤱",
+   "video": "https://www.youtube.com/watch?v=SyGA5e0zi8M",
+   "by": "Qabas Anime",
+   "minutes": 7,
+   "basedOn": "Bukhari 3436, Muslim 2550",
+   "basedOnLink": "https://sunnah.com/bukhari:3436",
+   "howTrue": "Real. His mother's call, the false story and the baby who spoke are in Bukhari and Muslim. The axe, the staff and the man who came back to help are the film's.",
+   "verse": [
+    17,
+    23,
+    24
+   ],
+   "hadith": "bukhari:69",
+   "hadithShort": "Make things easy for people, not hard. Give them good news, and do not scare them away.",
+   "new": "Babies who spoke in the cradle, in this hadith: Isa, the baby in the story of Juraij, and a nursing baby whose mother saw a fine rider.",
+   "newLink": "https://sunnah.com/bukhari:3436"
+  },
+  {
+   "name": "The hadith of Jibril",
+   "icon": "🤍",
+   "video": "https://www.youtube.com/watch?v=ueCx4Kd3shU",
+   "by": "Qabas Anime",
+   "minutes": 2,
+   "basedOn": "Muslim 8",
+   "basedOnLink": "https://sunnah.com/muslim:8a",
+   "howTrue": "Real, and very close to the words. It is in Sahih Muslim, where the angel Jibril comes as a man and asks what Islam, faith and doing your best are.",
+   "verse": [
+    31,
+    34,
+    34
+   ],
+   "hadith": "muslim:2626",
+   "hadithShort": "Never think a good deed is too small, even if it is only meeting someone with a cheerful face.",
+   "new": "Ihsan means worshipping Allah as if you see Him. You do not see Him, but He sees you.",
+   "newLink": "https://sunnah.com/muslim:8a"
+  },
+  {
+   "name": "Prophet Yusuf, the full film",
+   "icon": "👕",
+   "video": "https://www.youtube.com/watch?v=qBZ5mERPVlQ",
+   "by": "Qabas Anime",
+   "minutes": 33,
+   "basedOn": "Quran 12:4-101",
+   "basedOnLink": "https://quran.com/12",
+   "howTrue": "Real. The whole story is in Surah Yusuf. The brothers' names, the beating on the way, the rock in the well and the seven years in prison are old reports, and the film marks them with \"it is told\".",
+   "verse": [
+    12,
+    90,
+    90
+   ],
+   "hadith": "bukhari:3390",
+   "hadithShort": "The Prophet ﷺ called Yusuf the honourable, son of the honourable: son of Yaqub, son of Ishaq, son of Ibrahim.",
+   "new": "The Quran calls this the best of stories. It is told from start to end in one surah.",
+   "newLink": "https://quran.com/12/3"
+  }
+ ],
+ "dailyHadith": [
+  "bukhari:1",
+  "bukhari:13",
+  "bukhari:55",
+  "muslim:2564c",
+  "bukhari:69",
+  "bukhari:1442",
+  "bukhari:1476",
+  "muslim:2588",
+  "bukhari:2446",
+  "bukhari:2447",
+  "bukhari:2457",
+  "muslim:2699a",
+  "bukhari:2472",
+  "bukhari:2320",
+  "bukhari:5027",
+  "muslim:2999",
+  "bukhari:5352",
+  "bukhari:5353",
+  "bukhari:5363",
+  "muslim:2626",
+  "bukhari:5373",
+  "bukhari:5409",
+  "bukhari:5640",
+  "muslim:223",
+  "bukhari:5641",
+  "bukhari:5645",
+  "bukhari:5678",
+  "muslim:2553a",
+  "bukhari:5986",
+  "bukhari:6000",
+  "bukhari:6005",
+  "muslim:2594a",
+  "bukhari:6011",
+  "bukhari:6013",
+  "bukhari:6014",
+  "muslim:2664",
+  "bukhari:6018",
+  "bukhari:6020",
+  "bukhari:6021",
+  "muslim:2732a",
+  "bukhari:6035",
+  "bukhari:6038",
+  "bukhari:6058",
+  "muslim:2734a",
+  "bukhari:6092",
+  "bukhari:6114",
+  "bukhari:6116",
+  "muslim:2593",
+  "bukhari:6125",
+  "bukhari:6133",
+  "bukhari:6168",
+  "muslim:1631",
+  "bukhari:6307",
+  "bukhari:6406",
+  "bukhari:6407",
+  "muslim:2585",
+  "bukhari:6412",
+  "bukhari:6446",
+  "bukhari:6465",
+  "muslim:2637a",
+  "bukhari:6471",
+  "bukhari:6488",
+  "bukhari:6490",
+  "muslim:482",
+  "bukhari:7376",
+  "bukhari:574",
+  "bukhari:1145",
+  "muslim:720",
+  "muslim:2702b",
+  "muslim:2747a"
+ ]
+}

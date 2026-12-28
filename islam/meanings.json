@@ -1,0 +1,394 @@
+{
+ "about": "Simple meanings for the first 101 daily passages (key = surah:first-last, same as quran-days.json). Written by Claude from the Rowwad translation and Al-Mukhtasar. Label them 'In simple words', not as scripture. Passages after day 101 have no simple meaning: show the verses alone.",
+ "items": {
+  "1:1-4": {
+   "meaning": "Everything good comes from Allah's mercy, so all praise belongs to Him. He looks after all creation, and one day everyone will answer to Him."
+  },
+  "1:5-7": {
+   "meaning": "We worship Allah alone and ask Him for help in everything. Then we ask for the most important thing: to be shown the right path and kept firm on it."
+  },
+  "93:1-5": {
+   "meaning": "The revelation had paused, and the idolaters said Allah had left the Prophet ﷺ. Allah answers that He never left him, and that what is coming is better."
+  },
+  "93:6-11": {
+   "meaning": "Allah reminds the Prophet ﷺ how He cared for him, then asks him to care for others the same way: the orphan, the person in need, and with thanks for every blessing."
+  },
+  "94:1-4": {
+   "meaning": "Allah lists His gifts to the Prophet ﷺ: a heart opened to the revelation, a heavy burden lifted, and a name that is remembered everywhere."
+  },
+  "94:5-8": {
+   "meaning": "Ease comes together with hardship, and Allah says it twice. When your work is done, turn to Him in worship and put your hope in Him alone."
+  },
+  "95:1-4": {
+   "meaning": "Allah swears by lands where three prophets were sent, Isa, Musa and Muhammad, peace be upon them, and then says that He made human beings in the best form."
+  },
+  "95:5-8": {
+   "meaning": "A person can fall very low, but whoever believes and does good has a reward that never ends. Allah is the fairest of judges, so no good deed is lost."
+  },
+  "96:1-5": {
+   "meaning": "These are the first verses of the Quran ever revealed, and they begin with \"Read\". Allah created us from something tiny, then taught us what we did not know."
+  },
+  "96:6-8": {
+   "meaning": "People can cross the limits when they feel they need no one. The reminder is short: everyone returns to Allah, and He gives each person what they deserve."
+  },
+  "96:9-14": {
+   "meaning": "Abu Jahl tried to stop the Prophet ﷺ from praying near the Ka'bah. Allah asks: does he not know that Allah sees everything he does?"
+  },
+  "96:15-19": {
+   "meaning": "Allah warns the man who harmed the Prophet ﷺ that his friends cannot save him. Then He tells the Prophet ﷺ not to obey him, but to bow down and come closer to Allah."
+  },
+  "97:1-3": {
+   "meaning": "The Quran was sent down on one special night in Ramadan. Praying on that night with faith and hope is better than a thousand months."
+  },
+  "97:4-5": {
+   "meaning": "On this night the angels come down with what Allah has decided for the year. The whole night is good and peaceful until dawn."
+  },
+  "98:1-3": {
+   "meaning": "People needed clear proof before they would change. That proof is the Messenger ﷺ, who recites pure pages with true and fair guidance."
+  },
+  "98:4-5": {
+   "meaning": "The people who had earlier books split only after clear proof came. Yet they were asked for simple things: worship Allah alone, pray, and give to the poor.",
+   "question": "What is one act of worship I can do today only for Allah?"
+  },
+  "98:6-7": {
+   "meaning": "Two groups are compared. Those who refuse the truth end in the Fire. Those who believe and do good are called the best of all creation.",
+   "question": "Belief and good deeds come together here. Which good deed can I add to my belief today?"
+  },
+  "98:8-8": {
+   "meaning": "The reward for believers is Paradise, for ever. The best part is that Allah is pleased with them, and they are pleased with Him.",
+   "question": "What would it mean to me for Allah to be pleased with me?"
+  },
+  "99:1-5": {
+   "meaning": "On the Last Day the earth will shake hard and throw out what is inside it. Then it will tell what people did on it, because Allah tells it to.",
+   "question": "What would I like this room, or this street, to say about me?"
+  },
+  "99:6-8": {
+   "meaning": "Everyone will be shown what they did. Even a tiny good deed, as small as a speck, will be seen, and so will a tiny bad one.",
+   "question": "What tiny good deed can I do in the next hour?"
+  },
+  "100:1-8": {
+   "meaning": "Allah swears by horses that run hard into battle for their riders. People, though, are often ungrateful to their Lord and love money too much.",
+   "question": "What three things can I thank Allah for right now?"
+  },
+  "100:9-11": {
+   "meaning": "One day the graves will open, and what people hid in their hearts will come out. Allah already knows all of it.",
+   "question": "Is there something in my heart that I want to clean up?"
+  },
+  "101:1-5": {
+   "meaning": "The Day of Judgement is called the Striking Calamity. People will be scattered like moths, and huge mountains will be soft like wool.",
+   "question": "If even mountains become like wool, which of my worries will still be big?"
+  },
+  "101:6-11": {
+   "meaning": "Deeds will be weighed on scales. Heavy good deeds lead to a happy life. Light ones lead to a blazing Fire.",
+   "question": "What is one easy good deed I could repeat every day to make my scale heavier?"
+  },
+  "102:1-8": {
+   "meaning": "People get busy competing for more and more until they die. Then they will see the truth, and they will be asked about the blessings they enjoyed.",
+   "question": "Which blessing did I enjoy today without noticing?"
+  },
+  "103:1-3": {
+   "meaning": "Time runs out, so every person is losing, except those who do four things: believe, do good, remind each other of the truth, and remind each other to be patient.",
+   "question": "Who could I gently encourage today?"
+  },
+  "104:1-9": {
+   "meaning": "A warning for people who mock others and talk behind their backs, and who count their money as if it will keep them alive for ever.",
+   "question": "Can I go one day without saying something bad about anyone?"
+  },
+  "105:1-5": {
+   "meaning": "An army came with elephants to destroy the Kaaba. Allah sent flocks of birds that dropped stones on them, and their whole plan failed.",
+   "question": "What feels too big for me, but is small for Allah?"
+  },
+  "106:1-4": {
+   "meaning": "The tribe of Quraysh travelled safely for trade in winter and summer. So they should worship the One who gave them food and safety.",
+   "question": "Food and safety are gifts. How can I say thank you for them today?"
+  },
+  "107:1-7": {
+   "meaning": "Someone who pushes orphans away and does not care about hungry people is not living their faith. Praying just to show off is blamed too, and so is refusing small favours.",
+   "question": "What small thing could I lend or share this week?"
+  },
+  "108:1-3": {
+   "meaning": "Allah gave the Prophet ﷺ al-Kawthar: great good, and a river in Paradise. So pray and sacrifice for Allah alone. The one who hates him is the one cut off.",
+   "question": "What good has Allah already given me that I forget about?"
+  },
+  "109:1-6": {
+   "meaning": "A clear and calm answer: I do not worship what you worship. You have your religion, and I have mine.",
+   "question": "How can I stay firm in what I believe and still be calm with others?"
+  },
+  "110:1-3": {
+   "meaning": "When victory comes and crowds enter Islam, the answer is not pride. It is praising Allah and asking for His forgiveness.",
+   "question": "After my next success, can I say alhamdulillah and astaghfirullah?"
+  },
+  "111:1-5": {
+   "meaning": "Abu Lahab was the Prophet's own uncle, but he and his wife hurt him. His money and family name could not save him.",
+   "question": "Being close to good people is not enough. What am I doing myself?"
+  },
+  "112:1-4": {
+   "meaning": "Who is Allah? He is One. Everyone needs Him, and He needs no one. He has no child and no parent, and nothing is like Him.",
+   "question": "This surah is four short lines. Can I read it slowly and think about each one?"
+  },
+  "113:1-5": {
+   "meaning": "We ask the Lord of the morning to protect us from every harm: from the dark night, from magic, and from people who envy us.",
+   "question": "What am I afraid of that I can give to Allah tonight?"
+  },
+  "114:1-6": {
+   "meaning": "We ask the Lord, King and God of all people to protect us from the whisper of bad thoughts, whether it comes from jinn or from people.",
+   "question": "When a bad thought comes, can I say \"a'udhu billah\" and move on?"
+  },
+  "78:1-6": {
+   "meaning": "People were arguing about the big news: life after death. Allah answers that they will surely find out, and then He begins to show His power.",
+   "question": "What sign of Allah's power can I see from where I am?"
+  },
+  "78:7-16": {
+   "meaning": "Look around: mountains like pegs, people in pairs, sleep for rest, night like a blanket, day for work, a bright sun, rain, and gardens.",
+   "question": "Tonight, can I think of my sleep as a gift from Allah?"
+  },
+  "78:17-23": {
+   "meaning": "Judgement Day has a fixed time. A trumpet will sound, people will come in crowds, and the sky and the mountains will change. Hell waits for those who crossed the limits.",
+   "question": "If that day has a fixed time, what do I not want to keep putting off?"
+  },
+  "78:24-30": {
+   "meaning": "The punishment of Hell is described as a fair result, because they did not expect to be asked about their lives. Everything was written down.",
+   "question": "What good thing would I love to have written down today?"
+  },
+  "78:31-37": {
+   "meaning": "Those who were mindful of Allah win: gardens, grapes, company and full cups. No silly or false talk is heard there. It is a gift from their Lord.",
+   "question": "Paradise has no empty talk and no lies. Can I make one conversation today like that?"
+  },
+  "78:38-38": {
+   "meaning": "On that day the angel Jibril and all the angels stand in rows. Nobody speaks unless Allah allows it, and then only the truth.",
+   "question": "Do my words today pass this test: are they true and right?"
+  },
+  "78:39-40": {
+   "meaning": "That day is really coming, so whoever wants to can take the path back to their Lord now. Everyone will see what they sent ahead.",
+   "question": "What small step back to Allah can I take today?"
+  },
+  "79:1-9": {
+   "meaning": "Allah swears by angels who take souls and carry out His orders. When the trumpet is blown, hearts will beat hard and eyes will look down.",
+   "question": "Allah swears by hard-working angels. What did He trust me to do?"
+  },
+  "79:10-14": {
+   "meaning": "Some people asked, laughing: will we live again after our bones are rotten? Allah says it takes only one shout, and everyone will be awake above the ground.",
+   "question": "Is there a promise of Allah that I find hard to believe? What would help me learn more about it?"
+  },
+  "79:15-19": {
+   "meaning": "Allah called Musa in a holy valley and sent him to Pharaoh, the worst of rulers. Even to him, Musa had to offer a gentle invitation.",
+   "question": "If Musa spoke gently to Pharaoh, who can I speak to more gently?"
+  },
+  "79:20-26": {
+   "meaning": "Musa showed Pharaoh a great miracle, but Pharaoh refused and said, \"I am your highest lord.\" So Allah punished him, and his story is a lesson.",
+   "question": "When do I refuse to admit I am wrong?"
+  },
+  "79:27-33": {
+   "meaning": "Is making you again harder than making the sky? Allah raised the sky, made night and day, spread the earth, and brought out water and plants.",
+   "question": "If Allah made the whole sky, how hard is my problem for Him?"
+  },
+  "79:34-41": {
+   "meaning": "When the greatest disaster comes, people will remember all they did. Those who chose only this life lose. Those who feared their Lord and said no to bad desires get Paradise.",
+   "question": "What is one thing I want today that is better to say no to?"
+  },
+  "79:42-46": {
+   "meaning": "People ask when the Last Hour will be. Only Allah knows. When it comes, this whole life will feel as short as one evening or one morning.",
+   "question": "If life is as short as one evening, how do I want to spend today?"
+  },
+  "80:1-7": {
+   "meaning": "A blind man came to learn while the Prophet ﷺ was busy with important leaders, and he frowned. Allah gently corrected him: the one who wants to learn matters more.",
+   "question": "Do I listen better to important people than to simple ones?"
+  },
+  "80:8-16": {
+   "meaning": "The one who comes running to learn should not be ignored. The Quran is a reminder for anyone who wants it, kept by honourable angels.",
+   "question": "I came to learn today. That matters to Allah. What did I learn?"
+  },
+  "80:17-23": {
+   "meaning": "People can be so ungrateful. Allah made them from a tiny drop, made their way easy, and one day He will bring them back to life.",
+   "question": "What has Allah made easy for me?"
+  },
+  "80:24-32": {
+   "meaning": "Look at your food: Allah poured the rain, opened the soil, and grew grain, grapes, olives, dates and grass for you and your animals.",
+   "question": "At my next meal, can I think about everything that happened before it reached me?"
+  },
+  "80:33-42": {
+   "meaning": "On that day people will run even from their brother, parents, wife and children, because each one is busy with themselves. Some faces will shine, and others will be dark.",
+   "question": "What do I want my face to look like on that day?"
+  },
+  "81:1-7": {
+   "meaning": "When the world ends, the sun goes dark, the stars fall, the mountains move and the seas are on fire. Everything we think will last will change.",
+   "question": "What am I holding on to that will not last?"
+  },
+  "81:8-14": {
+   "meaning": "On that day even a baby girl who was buried alive will be asked why she was killed. The records are opened, and every soul will know what it brought.",
+   "question": "Allah asks about the one nobody defended. Who could I stand up for?"
+  },
+  "81:15-22": {
+   "meaning": "Allah swears by the stars, the night and the morning that the Quran was brought by a strong and trusted angel, Jibril, and that the Prophet ﷺ is not mad.",
+   "question": "The morning is one of the signs here. Can I look at the sky for a minute today?"
+  },
+  "81:23-29": {
+   "meaning": "The Prophet ﷺ really saw Jibril, and he passed on everything he was given. So where are you going? This is a reminder for whoever wants to go straight.",
+   "question": "\"So which way are you going?\" What is my honest answer today?"
+  },
+  "82:1-8": {
+   "meaning": "When the sky splits and the graves open, everyone will know what they did. Then a question: what made you forget your generous Lord, who made you so well?",
+   "question": "What makes me forget Allah the most?"
+  },
+  "82:9-16": {
+   "meaning": "Honourable angels write down all that we do. Good people will be in joy, and wicked people will be in the Fire.",
+   "question": "If an angel is writing this hour down, what do I want on the page?"
+  },
+  "82:17-19": {
+   "meaning": "What is Judgement Day? It is a day when nobody can help anybody else. The whole decision belongs to Allah alone.",
+   "question": "Who do I count on the most? Do I ask Allah first?"
+  },
+  "83:1-8": {
+   "meaning": "A warning for people who cheat: they take their full share but give others less. Do they not think they will stand before the Lord of the worlds?",
+   "question": "Do I expect from others more than I give them?"
+  },
+  "83:9-15": {
+   "meaning": "Those who deny Judgement Day call the Quran old stories. Their bad deeds have covered their hearts like rust, and on that day they will be kept from seeing their Lord.",
+   "question": "Saying sorry to Allah cleans the heart. Can I say astaghfirullah ten times now?"
+  },
+  "83:16-23": {
+   "meaning": "The deniers enter the Fire they did not believe in. The record of good people is in a high place, and they sit in joy, looking around.",
+   "question": "What good deed of mine would I love to find in that record?"
+  },
+  "83:24-28": {
+   "meaning": "You will see happiness on the faces of good people. They drink a pure drink that ends with musk. This is what people should race for.",
+   "question": "What do I usually compete for? What if I raced for this?"
+  },
+  "83:29-31": {
+   "meaning": "Wicked people used to laugh at believers, wink at each other and go home pleased with themselves.",
+   "question": "Has someone ever laughed at me for doing the right thing? Allah saw it."
+  },
+  "83:32-36": {
+   "meaning": "They called the believers lost, though nobody asked them to judge. On that day it turns around, and the believers are the ones who laugh.",
+   "question": "Whose opinion about me matters most?"
+  },
+  "84:1-6": {
+   "meaning": "The sky will split and the earth will be made flat, both obeying their Lord. And you, human, are working hard on your way to Him, and you will meet Him.",
+   "question": "I am working hard anyway. How can I make some of it for Allah?"
+  },
+  "84:7-12": {
+   "meaning": "The one who gets their book in the right hand has an easy account and goes back to their family happy. The one who gets it behind their back will cry out for ruin.",
+   "question": "Can I ask Allah today for an easy account?"
+  },
+  "84:13-19": {
+   "meaning": "He lived happily and thought he would never return to Allah, but his Lord was watching. By the evening glow, the night and the full moon: you will move from one stage to the next.",
+   "question": "Which stage am I in now, and what does Allah want from me in it?"
+  },
+  "84:20-25": {
+   "meaning": "So why do they not believe, or bow down when they hear the Quran? Allah knows what they hide. Those who believe and do good get a reward that never ends.",
+   "question": "What do I feel when I hear the Quran?"
+  },
+  "85:1-7": {
+   "meaning": "Allah swears by the sky and the promised day, and speaks of people who dug a ditch, lit a fire, and sat watching the believers burn in it.",
+   "question": "Those believers held on in the hardest moment. What helps me hold on?"
+  },
+  "85:8-10": {
+   "meaning": "The only thing they had against them was that they believed in Allah. Allah saw it all. Even for these killers, He mentions the door of repentance before the punishment.",
+   "question": "If that door was open even for them, what stops me from turning back to Allah?"
+  },
+  "85:11-16": {
+   "meaning": "For believers who do good there are gardens with rivers: the greatest success. Your Lord's grip is strong, and He is also the Forgiving, the Loving.",
+   "question": "Allah calls Himself the Most Loving. How does that change how I pray?"
+  },
+  "85:17-22": {
+   "meaning": "Remember the armies of Pharaoh and Thamud: strong, but they lost. Allah surrounds everyone, and the Quran is glorious and kept safe.",
+   "question": "Which strong thing around me is not as strong as it looks?"
+  },
+  "86:1-5": {
+   "meaning": "Allah swears by the sky and a bright star that shines through the dark: every soul has a guard over it. So think about what you were made from.",
+   "question": "I am never without someone watching over me. How does that feel?"
+  },
+  "86:6-10": {
+   "meaning": "A person is made from a small drop of fluid. The One who did that can bring them back, on the day when all secrets are shown and nobody can help.",
+   "question": "What secret good deed can I do that only Allah will know?"
+  },
+  "86:11-17": {
+   "meaning": "By the rain that keeps coming back and the earth that opens for plants: the Quran is a serious word, not a joke. Let them plot, for Allah has a plan too.",
+   "question": "When someone plans against me, can I trust Allah's plan?"
+  },
+  "87:1-7": {
+   "meaning": "Praise your Lord, the Most High. He made everything well, gave each thing its measure and its way, and grows the green fields. He promised that the Prophet ﷺ would not forget the Quran.",
+   "question": "Can I say \"Subhana Rabbiyal A'la\" and think of what it means?"
+  },
+  "87:8-13": {
+   "meaning": "Allah makes the easy way easier for the Prophet ﷺ. So remind people. The one who respects Allah will listen, and the one who turns away faces the great Fire.",
+   "question": "What is one reminder I needed today?"
+  },
+  "87:14-19": {
+   "meaning": "The winner is the one who cleans their soul, remembers their Lord and prays. We prefer this life, but the next one is better and lasts. Ibrahim and Musa taught this too.",
+   "question": "Better and longer lasting: which choice today is both?"
+  },
+  "88:1-7": {
+   "meaning": "Have you heard about the day that covers everyone? Some faces will be low and tired, in a hot fire, with boiling water and dry thorns to eat.",
+   "question": "After reading this, what do I want to ask Allah to protect me from?"
+  },
+  "88:8-16": {
+   "meaning": "Other faces will be happy, glad about how hard they tried. They are in a high garden with a flowing spring, raised seats, cups, cushions and carpets.",
+   "question": "They are happy with their effort. Which effort will I be glad I made?"
+  },
+  "88:17-20": {
+   "meaning": "Look at the camel, the sky, the mountains and the earth. How were they made? These everyday things are signs of Allah.",
+   "question": "What ordinary thing can I look at today as if for the first time?"
+  },
+  "88:21-26": {
+   "meaning": "The Prophet ﷺ was told: your job is to remind people, not to force them. They all return to Allah, and He is the One who will ask them.",
+   "question": "Is there someone I keep trying to control, instead of just caring and reminding?"
+  },
+  "89:1-10": {
+   "meaning": "Allah swears by the dawn and by ten special nights. Then He reminds us of strong peoples: Ad, Thamud, who carved homes in rock, and Pharaoh.",
+   "question": "Allah swears by the dawn. Can I be awake for Fajr tomorrow?"
+  },
+  "89:11-15": {
+   "meaning": "They all spread harm, and Allah punished them. Then a lesson: when life is good, a person says, \"My Lord has honoured me\", but having a lot is really a test.",
+   "question": "What good thing in my life might be a test?"
+  },
+  "89:16-20": {
+   "meaning": "When money is tight, a person says, \"My Lord has put me down.\" No. Having less does not mean Allah does not love you. The real problem is not caring for orphans and the poor.",
+   "question": "Do I ever think a hard time means Allah is against me?"
+  },
+  "89:21-23": {
+   "meaning": "When the earth is crushed and the angels stand in rows, a person will finally understand. But by then it is too late for remembering to help.",
+   "question": "What do I already understand, but keep leaving for later?"
+  },
+  "89:24-30": {
+   "meaning": "One person will say, \"I wish I had sent something ahead for my life.\" Another will hear: calm soul, come back to your Lord, pleased and pleasing Him. Enter My Paradise.",
+   "question": "What makes my soul calm?"
+  },
+  "90:1-5": {
+   "meaning": "Allah swears by the city of Makkah, and by parent and child: people were created into a life with hard work. No one is out of Allah's reach.",
+   "question": "Hard days are part of life, not a sign that I failed. Which hard thing did I get through before?"
+  },
+  "90:6-12": {
+   "meaning": "Someone boasts about the money they wasted. Did nobody see? Allah gave us eyes, a tongue and lips, and showed us the two roads, but the good road goes uphill.",
+   "question": "What is the uphill choice for me today?"
+  },
+  "90:13-20": {
+   "meaning": "What is the uphill road? Freeing a slave, feeding an orphan or a poor person on a hungry day, and being people who remind each other to be patient and kind.",
+   "question": "Who can I help with food this week?"
+  },
+  "91:1-6": {
+   "meaning": "Allah swears by the sun, the moon, day, night, the sky and the earth. All of these oaths lead to one important message, which comes next.",
+   "question": "Which of these can I see right now?"
+  },
+  "91:7-12": {
+   "meaning": "Allah made the soul and showed it wrong and right. Whoever cleans their soul wins, and whoever buries it in sin loses. The people of Thamud chose wrong.",
+   "question": "What is one thing I can clean from my heart today?"
+  },
+  "91:13-15": {
+   "meaning": "The prophet Salih told his people to leave Allah's camel and her water alone. They killed her, so Allah destroyed them. He fears no result of what He does.",
+   "question": "Is there a clear limit that I keep pushing?"
+  },
+  "92:1-7": {
+   "meaning": "Night and day are different, male and female are different, and so are people's efforts. For the one who gives, fears Allah and believes in the best reward, Allah makes the good road easy.",
+   "question": "What can I give today, even if it is small?"
+  },
+  "92:8-13": {
+   "meaning": "The one who is greedy and thinks they need nobody finds the road to hardship easy. Their money will not help them when they fall.",
+   "question": "What am I holding too tightly?"
+  },
+  "92:14-21": {
+   "meaning": "A warning about a blazing Fire. The one kept away from it gives money to become pure, not to pay someone back, but only for Allah. That person will be happy.",
+   "question": "Can I do something kind today and tell nobody?"
+  }
+ }
+}
