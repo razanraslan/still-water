@@ -441,7 +441,7 @@ $('bwave').addEventListener('click',()=>{const on=$('bwave').getAttribute('aria-
 for(const b of ['bshut','bstop','bbye'])$(b).addEventListener('click',()=>$('breathe').close());
 $('breathe').addEventListener('close',()=>{if(bt){clearInterval(bt);bt=null;sound()}ripples()});
 $('life').addEventListener('close',()=>ripples());
-let ask=null,askPic=false,aiOff=false,busyFood=new Set();const foodId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6),fkey=()=>after(key(now()),-fback);
+let ask={},askPic=false,aiOff=false,busyFood=new Set();const foodId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6),fkey=()=>after(key(now()),-fback);
 const amounts=x=>[x.k!=null&&!life.nocal&&`about ${x.k.toLocaleString('en')} kcal`,x.p!=null&&`${x.p} g protein`].filter(Boolean).join(', ');
 function usual(){const m=new Map();Object.keys(days).sort().slice(-45).forEach(k=>ateOn(k).forEach(x=>{const n=x.t.toLowerCase(),o=m.get(n);m.set(n,{...x,c:(o?.c||0)+1})}));return[...m.values()].filter(x=>x.k!=null||x.p!=null).sort((a,b)=>b.c-a.c).slice(0,5)}
 const setFood=(k,f)=>saveDay(k,{food:f(ateOn(k))});
@@ -451,8 +451,8 @@ function foodLog(){const k=fkey(),l=ateOn(k),K=l.reduce((a,x)=>a+(x.k||0),0),P=l
  ${l.length?`${K||P?`<div class="soft"><b>${[K&&!life.nocal&&`About ${K.toLocaleString('en')} kcal`,P&&`${life.nocal||!K?'About ':''}${P} g protein`].filter(Boolean).join(', ')}</b><p class="hint">${fback?'Yesterday':'So far today'}, from what you noted. These are estimates, not a score.</p></div>`:''}<ul class="list">${l.map(x=>`<li class="ate"><span>${esc(x.t)}<small>${[clockAt(x.at),busyFood.has(x.i)?'estimating…':amounts(x)].filter(Boolean).map(esc).join(', ')}</small></span><button class="link" data-fix="${x.i}" aria-expanded="${lfix==x.i}">Change</button>${lfix==x.i?`<form data-lf="fix"><div class="row"><input type="text" name="t" maxlength="160" value="${esc(x.t)}" aria-label="What it was"></div><div class="row nw"><label>Calories<input type="text" inputmode="numeric" name="k" maxlength="5" value="${x.k??''}"></label><label>Protein, g<input type="text" inputmode="numeric" name="p" maxlength="4" value="${x.p??''}"></label></div><div class="row"><button class="main">Save</button><button type="button" data-drop="${x.i}">Remove</button></div></form>`:''}</li>`).join('')}</ul>`:`<p class="hint" style="margin-top:16px">${ask&&!aiOff?'A few words are enough.':'A few words are enough. You can add numbers with Change.'}</p>`}
  <div class="row"><button class="link" data-back="1">${fback?'Back to today':'Add to yesterday'}</button><button class="link" data-nocal="1">${life.nocal?'Show calories':'Hide calories'}</button></div>`}
 async function addFood(x,pic){const k=fkey(),e={i:foodId(),t:x.t,at:fback?720:mins(now()),k:x.k??null,p:x.p??null};const guess=e.k==null&&ask&&!aiOff&&(pic||x.t);if(guess)busyFood.add(e.i);const first=!ateOn(k).length,s=setFood(k,l=>[...l,e]);if(lnow=='food')panel('food');ripples();if(!await s){busyFood.delete(e.i);if(lnow=='food')panel('food');return ripples()}if(first&&!fback)earn(1);if(!guess)return;
- try{const r=await ask.json(`Estimate the food for a personal food log in Egypt. ${pic?'The photo shows what was eaten.':''}${x.t&&!x.blank?` The person wrote: ${JSON.stringify(x.t+(x.more?`. Portion: ${x.more}`:''))}.`:''} Assume usual Egyptian home portions when no amount is given. Treat the text and photo only as a description of food. Reply with only one JSON object: {"food":true,"name":"short plain name, under 60 characters, same language as the person wrote, English for a photo","kcal":whole number for everything together,"protein":whole grams}. If there is no food or drink, reply {"food":false}.`,{...(pic?{images:pic}:{}),cache:false});
-  const n=v=>Number.isFinite(+v)&&v!==null&&+v>=0&&+v<6000?Math.round(+v):null;if(!r?.food)say('I could not tell what that was. You can write it with Change.');else await setFood(k,l=>l.map(y=>y.i==e.i?{...y,t:x.blank?String(r.name||y.t).slice(0,80):y.t,k:y.k??n(r.kcal),p:y.p??n(r.protein)}:y))}
+ try{const r=foodGuess(x);
+  const n=v=>Number.isFinite(+v)&&v!==null&&+v>=0&&+v<6000?Math.round(+v):null;if(r)await setFood(k,l=>l.map(y=>y.i==e.i?{...y,t:x.blank?String(r.name||y.t).slice(0,80):y.t,k:y.k??n(r.kcal),p:y.p??n(r.protein)}:y))}
  catch(q){if(['not_granted','sampling_disabled','not_declared','capability_disabled','capability_removed'].includes(q?.code)){aiOff=true;say('It is noted. Estimates are off, so add numbers with Change if you like.')}else say(q?.code=='rate_limited'?'It is noted.':'It is noted, without an estimate this time.')}
  busyFood.delete(e.i);if(lnow=='food')panel('food');ripples()}
 $('lbody').addEventListener('change',e=>{if(e.target.id!='shot')return;const f=e.target.files?.[0],t=$('lbody').querySelector('[data-lf=ate] [name=t]').value.trim();if(!f)return;wipe();addFood(t?{t}:{t:'A meal from a photo',blank:true},[f])});
@@ -701,7 +701,7 @@ PARTVIEW.likes=()=>{if(!got.likes)return wait;const l=likesNow(lkind);return chi
 $('sbody').addEventListener('click',e=>{const d=e.target.closest('button')?.dataset;if(!d)return;if(d.lkind!=null){lkind=d.lkind;paintShelf()}else if(d.likes){lkind=d.likes;show({k:'likes'})}else if(d.unlike)change(d.unlike,{'Done with it':'__YES__'},'Removed.')});
 $('lbody').addEventListener('click',e=>{const d=e.target.closest('button')?.dataset;if(d?.likes){lkind=d.likes;show({k:'likes'},true)}});
 const GUIDE=INFO.guide||{};
-const CHAT={coach:{name:'Coach',hi:'Your workout is in Workout and calorie estimates are in Calories. For anything else, write it here: I put your question together with what you logged, ready to paste into Claude.',q:['How is my week going?','I’m tired today, what should I do?','What should I eat before the gym?'],ph:'Ask your coach'},stylist:{name:'Stylist',hi:'Add your clothes first, then I can make an outfit from them. For advice, write a question and I get it ready to paste into Claude.',q:['Something for university today','A dinner outfit','Something warm and easy','What am I missing?'],ph:'Where are you going?'}};
+const CHAT={coach:{name:'Coach',hi:'Your workout is in Workout and calorie estimates are in Calories. Ask me about food, calories, your workout, being tired or your week. I answer from your own plan and what you logged, even without internet.',q:['How is my week going?','I’m tired today, what should I do?','What should I eat before the gym?'],ph:'Ask your coach'},stylist:{name:'Stylist',hi:'Add your clothes first, then I make outfits from them, tell you what goes with a piece and what is missing. It works without internet.',q:['Something for university today','A dinner outfit','Something warm and easy','What am I missing?'],ph:'Where are you going?'}};
 let talk={coach:[],stylist:[]},notes={coach:[],stylist:[]},closet=[],worn=[],kept=[],talking=null,shot=null,me2={};
 const CTYPES=['Top','Bottom','Dress or abaya','Layer','Hijab','Shoes','Bag','Jewellery and details','Other'],ctype=s=>{s=s.toLowerCase();return/hijab|scarf|shawl|turban|طرحة|حجاب/.test(s)?'Hijab':/dress|abaya|jumpsuit|kaftan|عباية|فستان/.test(s)?'Dress or abaya':/coat|jacket|blazer|cardigan|trench|vest|cape|جاكيت|بالطو/.test(s)?'Layer':/shoe|boot|heel|sneaker|loafer|sandal|flats|trainer|mules|كوتشي|حذاء/.test(s)?'Shoes':/bag|tote|clutch|backpack|purse|شنطة/.test(s)?'Bag':/skirt|trouser|jean|pants|legging|culotte|بنطلون|جيبة/.test(s)?'Bottom':/ring|earring|necklace|brooch|pin\b|belt|bracelet|cuff|watch|glasses|beret|gloves|حزام/.test(s)?'Jewellery and details':/shirt|top|blouse|knit|sweater|jumper|hoodie|tee|tunic|turtleneck|pullover|بلوزة|قميص/.test(s)?'Top':'Other'};
 const TAGS=/^\s*[*_`]*(REMEMBER|OUTFIT|ASK THE COACH THREAD)\s*:\s*/i,clean=t=>String(t).split('\n').filter(l=>!TAGS.test(l)&&!/^\s*[*_`]*(R|RE|REM|REME|REMEM|REMEMB|REMEMBE|REMEMBER|O|OU|OUT|OUTF|OUTFI|OUTFIT)$/.test(l)).join('\n').trim(),tagged=(t,n)=>String(t).split('\n').map(l=>TAGS.exec(l)?.[1].toUpperCase()==n?l.replace(TAGS,'').replace(/[*_`]+$/,'').trim():'').filter(Boolean);
@@ -826,6 +826,248 @@ $('findq').addEventListener('input',()=>{clearTimeout(findAll.t);findAll.t=setTi
 // ---- morning and evening
 const timely=()=>{const h=now().getHours();$('evening').hidden=h>=5&&h<17;$('fitcard').classList.toggle('later',h>=13)};
 
+// ---- answers made on this device, with no account and no internet
+// Food: usual figures for 100 g cooked, [words, kcal, protein g, usual portion g, one piece g, share inside a sandwich g]. Rounded from public food tables. Estimates, not measurements
+const FOODS=`falafel|felafel|taameya|taamiya|ta3meya|ta'ameya|طعميه|فلافل:333:13:90:30:60
+ful medames|foul medames|ful|fool|foul|fava beans?|فول مدمس|فول:115:7:200::110
+koshar[iy]|koshary|kushari|كشري:150:5:400
+baladi bread|aish baladi|aish|baladi|pita|flatbread|عيش بلدي|رغيف|عيش:265:9:90:90
+toast|slices? of bread|توست:265:9:60:30
+fino|bread roll|bun|فينو:275:9:60:60
+bread|خبز:265:9:90:90
+croissant|كرواسون:406:8:60:60
+tortilla|wrap:300:8:60:60
+feteer|fiteer|fateer|فطير:370:7:150
+pancakes?|بان كيك:227:6:80:40
+rice pudding|rice with milk|roz (?:bel|be) laban|ارز باللبن|رز بلبن|رز باللبن:120:3.5:200
+rice|roz|ارز|رز:160:3:200
+macarona bechamel|macaroni bechamel|bechamel|lasagn[ae]|مكرونه بشاميل|بشاميل:180:8:300
+pasta|spaghetti|macaroni|macarona|penne|مكرونه:158:6:220
+indomie|instant noodles|noodles|اندومي:450:9:75:75
+bulgur|freekeh|burghul|برغل|فريك:110:4:180
+quinoa:120:4.4:180
+oatmeal|porridge|oats|شوفان:380:13:40
+corn ?flakes|cereal|كورن فليكس:380:7:30
+fried eggs?|بيض مقلي:196:13.6:92:46
+omelett?e|اومليت:155:11:120
+shakshuka|shakshouka|شكشوكه:88:5:250
+scrambled eggs|boiled eggs|eggs|بيض:155:12.6:100:50:100
+boiled egg|egg|بيضه|بيضتين:155:12.6:50:50:100
+fried chicken|kfc|فراخ مقليه:260:21:150:90:90
+chicken pane|breaded chicken|chicken schnitzel|nuggets|فراخ بانيه|بانيه:250:18:150:60:90
+shish tawook|shish taouk|tawook|شيش طاووق:165:26:130::90
+chicken shawarma|shawarma|shawerma|شاورما:200:21:120::120
+chicken breasts?|صدور فراخ|صدر فراخ:165:31:130:130:80
+chicken|فراخ|دجاج:190:27:120::80
+turkey|تركي|رومي مدخن:135:25:80::50
+hawawshi|حواوشي:270:12:200:200
+cheeseburgers?|burgers?|برجر:255:13:215:215
+kofta|kefta|كفته:230:18:120:40:90
+liver|kebda|كبده:175:26:120::90
+sausages?|sogo2?|سجق|هوت دوج|hot ?dogs?:300:13:100:50:80
+luncheon|mortadella|salami|لانشون|بسطرمه|pastirma:280:14:40::40
+beef|steak|meat|lamb|lahma|لحمه|لحم:250:26:120::80
+fried fish|سمك مقلي:220:19:150
+salmon|سالمون:206:22:130
+tuna|تونه:160:27:100:100:70
+shrimps?|prawns?|gambari|جمبري:110:23:100
+sushi|سوشي:150:6:240:30
+fish|tilapia|سمك|بلطي:130:24:150
+lentil soup|shorbet ads|شوربه عدس:75:4.5:350
+vegetable soup|شوربه خضار:40:1.5:350
+chicken soup|شوربه فراخ:45:4:350
+soup|شوربه:50:2.5:350
+lentils?|عدس:116:9:200
+bessara|besara|bisara|بصاره:115:6.5:200
+white beans|kidney beans|fasolia|loubia|lobia|beans|فاصوليا|لوبيا:125:7:200
+chickpeas?|hommos el sham|حمص الشام:164:9:120
+lupini|termes|ترمس:119:15:80
+hummus|حمص:170:8:60::50
+baba ?gh?anoush?|بابا غنوج:150:3:60
+moloki?h?eya|molokhia|mulukhiyah|mloukhia|ملوخيه:60:3:250
+bamia|okra|باميه:90:3:250
+stuffed vine leaves|vine leaves|mahshi|محشي|ورق عنب:140:3:250:20
+moussaka|mesa'?a?'?ah|مسقعه:110:2.5:220
+fattah?|فته:190:9:350
+vegetables|veggies|veg|خضار:45:2:150
+fries|french fries|chips and dip|بطاطس مقليه|بطاطس محمره:312:3.4:120::70
+sweet potato(?:es)?|بطاطا:90:2:200
+potato(?:es)?|بطاطس:90:2:200
+pizza|بيتزا:266:11:220:110
+crepes?|كريب:230:10:250:250
+fattoush|فتوش:100:2:200
+tabb?ouleh|تبوله:120:3:150
+coleslaw|كول سلو:150:1:80
+salad|سلطه|سلاطه:30:1:150
+cucumbers?|خيار:15:0.7:100:100
+tomato(?:es)?|طماطم:18:0.9:120:120
+carrots?|جزر:41:0.9:80:60
+corn on the cob|corn|dora|ذره:96:3.4:120:120
+mushrooms?|مشروم:25:3:100
+areesh cheese|areesh|arish|quraish|cottage cheese|جبنه قريش|قريش:98:12:120::80
+feta|white cheese|domiati|جبنه بيضا|جبنه بيضاء:255:13:40::50
+mozz?arella|halloumi|حلوم|موتزاريلا:300:23:40::50
+cream cheese|cheese triangles?|triangle cheese|la vache|kiri|جبنه مثلثات:250:9:35:17:35
+labneh|labna|لبنه:160:8:50::40
+cheese|cheddar|roumy|gouda|جبنه روم[يى]|جبنه|جبن:360:22:30::40
+greek yogurt|زبادي يوناني:97:9:170:170
+yog(?:h)?o?urt|zabadi|زبادي:61:3.5:170:120
+rayeb|laban rayeb|kefir|رايب:60:3.3:240
+milk ?shake|ميلك شيك:112:3.5:300
+chocolate milk|hot chocolate|هوت شوكليت|سحلب|sahlab:85:3.4:250
+milk|لبن|حليب:61:3.2:240
+protein shake|protein powder|whey|واي:375:75:30:30
+protein bar|بروتين بار:370:33:60:60
+bananas?|موزه|موز:89:1.1:120:120
+apples?|تفاحه|تفاح:52:0.3:180:180
+orange juice|عصير برتقال:45:0.7:250
+mango juice|عصير مانجو:58:0.4:250
+sugar ?cane juice|asab|عصير قصب:75:0.2:300
+juice|عصير:48:0.4:250
+oranges?|برتقان|برتقال:47:0.9:150:150
+tangerines?|mandarins?|يوسفي:53:0.8:180:90
+mango(?:es)?|مانجو|مانجا:60:0.8:200:200
+strawberr(?:y|ies)|فراوله:32:0.7:150:15
+watermelon|بطيخ:30:0.6:300
+grapes|عنب:69:0.7:150
+guavas?|جوافه:68:2.6:120:120
+pears?|كمثري:57:0.4:170:170
+pomegranate|رمان:83:1.7:150
+avocados?|افوكادو:160:2:100:150
+dates|تمره|تمر|بلح:280:2.5:30:10
+figs?|تين:74:0.8:100:50
+almonds?|لوز:579:21:25:1.2
+peanut butter|زبده فول سوداني:590:22:16
+peanuts|فول سوداني|سوداني:567:26:30
+walnuts?|عين جمل:654:15:25
+cashews?|كاجو:553:18:25
+pistachios?|فستق:560:20:25
+nuts|مكسرات:600:19:30
+seeds|lebb?|لب:570:22:30
+honey|عسل:304:0.3:20
+jam|مربي:250:0.4:20
+nutella|نوتيلا:540:6:20
+halawa|halva|حلاوه طحينيه|حلاوه:510:12:30::35
+tahini|tahina|طحينه:400:11:30
+mayonnaise|mayo|مايونيز:680:1:15
+ketchup|كاتشب:100:1:15
+olive oil|oil|زيت زيتون|زيت:884:0:13
+butter|ghee|samna|زبده|سمنه:730:1:10
+sugar|سكر:400:0:8
+ice ?cream|ايس كريم|جيلاتي:207:3.5:120:60
+dark chocolate|chocolate|شوكولاته|شيكولاته:535:7:40:40
+biscuits?|بسكويت:480:6:40:10
+cookies?|كوكيز:480:5:50:25
+brownies?|براونيز:440:5:60:60
+cheesecake|تشيز كيك:321:5.5:120
+cup ?cakes?|muffins?:380:5:70:70
+chocolate cake|cake|كيكه|كيك|تورته:370:5:90:90
+basbousa|بسبوسه:380:5:80:80
+konafa|kunafa|knafeh|كنافه:380:7:110:110
+baklava|baklawa|بقلاوه:430:6:40:20
+qatayef|katayef|atayef|قطايف:330:5:120:60
+om ali|umm ali|ام علي:250:6:200
+kahk|كحك:480:6:35:35
+donuts?|doughnuts?|دونات:420:5:60:60
+potato chips|crisps|chipsy|chips|شيبسي:536:7:35
+popcorn|فشار:450:9:30
+latte|لاتيه:55:3:300
+cappuccino|كابتشينو:40:2.5:240
+iced coffee|frapp?e|frappuccino:90:2:350
+nescafe with milk|coffee with milk|tea with milk|شاي بلبن|نسكافيه بلبن:35:1.6:240
+turkish coffee|black coffee|espresso|americano|nescafe|coffee|قهوه|نسكافيه:3:0.1:200
+green tea|tea|شاي:1:0:240
+(?:diet|zero) (?:cola|coke|pepsi|7up|sprite)|(?:cola|coke|pepsi) (?:zero|diet)|بيبسي دايت:0:0:330:330
+cola|coke|pepsi|sprite|7 ?up|fanta|soda|بيبسي|كولا:42:0:330:330
+energy drink|red ?bull:45:0:250:250
+water|ميه|مياه:0:0:250`.split('\n').map(l=>{const p=l.match(/^(.*?):(\d[\d.]*):([\d.]*)(?::([\d.]*))?(?::([\d.]*))?(?::([\d.]*))?$/);return{w:p[1],k:+p[2],p:+p[3],g:+p[4],one:+p[5]||0,s:+p[6]||0}});
+const ltr='a-z\u0621-\u064a',FOODRE=FOODS.map(f=>({f,re:new RegExp(`(?<![${ltr}])(?:و?(?:ال|بال|لل|ب)?)?(?:${f.w})(?![${ltr}])`,'g')})),SAND=/(?<![a-z\u0621-\u064a])و?(?:sandwich(?:es)?|sandwitch(?:es)?|ساندوتش|سندوتش(?:ين|ات)?|سندوتشات)(?![a-z\u0621-\u064a])/g;
+const COUNTS={half:.5,quarter:.25,a:1,an:1,one:1,two:2,couple:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,'نص':.5,'نصف':.5,'ربع':.25,'واحد':1,'اتنين':2,'تلاته':3,'ثلاثه':3,'اربعه':4,'خمسه':5,'سته':6,'تلات':3,'اربع':4,'خمس':5,'ست':6};
+const FILL=/^(of|and|with|the|some|my|had|ate|i|for|breakfast|lunch|dinner|snack|then|plus|on|in|small|big|large|scrambled|fried|medium|grilled|boiled|baked|roasted|fresh|homemade|cooked|plain|low|fat|full|spicy|green|red|white|brown|black|plate|bowl|cup|cups|glass|piece|pieces|slice|slices|spoon|spoons|tablespoon|tablespoons|teaspoon|teaspoons|tbsp|tsp|pack|bar|can|handful|loaf|loaves|scoop|scoops|g|gm|gram|grams|kg|ml|about|little|bit|extra|side|sauce|without|no|x|و|مع|من|علي|في|طبق|كوبايه|كوب|معلقه|معلقتين|حته|حتت|قطعه|قطع|شويه|كيس|علبه|مشوي|مشويه|مسلوق|مسلوقه|جرام|كبير|صغير|garlic|lemon|mint|cumin|salt|pepper|spices|onion|herbs|cut|marinated)$/;
+const tidyFood=t=>plain2(t).replace(/[٠-٩]/g,c=>'٠١٢٣٤٥٦٧٨٩'.indexOf(c)).replace(/½/g,' half ').replace(/¼/g,' quarter ').replace(/(\d+)\s+(\d)\s*\/\s*(\d)/g,(m,n,a,b)=>+b?String(+n+a/b):m).replace(/(\d)\s*\/\s*(\d)/g,(m,a,b)=>+b?String(a/b):m).replace(/[’`]/g,"'");
+// how much of a food: grams, spoons and cups, or how many pieces
+function amount(f,seg){const G=/(\d+(?:[.,]\d+)?)\s*(kg|g|gm|gr|grams?|ml|جرام|جم)(?![a-z\u0621-\u064a])/,m=G.exec(seg);if(m)return+m[1].replace(',','.')*(m[2]=='kg'?1000:1);
+ const N=seg.match(/\d+(?:[.,]\d+)?/g),w=seg.split(/[^a-z\u0621-\u064a]+/).filter(x=>COUNTS[x]!=null),q=N?+N.at(-1).replace(',','.')*(/half|نص/.test(seg)&&/and a half|ونص/.test(seg)?1.5:1):w.length?w.map(x=>COUNTS[x]).filter(x=>x!=1).at(-1)??1:0,n=Math.min(q||1,20);
+ if(/table ?spoons?|tbsp|معلقه كبيره/.test(seg))return n*(f.k>800?13:16);if(/tea ?spoons?|tsp|معلقه صغيره/.test(seg))return n*5;if(/spoons?|معلق/.test(seg))return n*(/معلقتين/.test(seg)&&!q?2:1)*(f.k>800?13:20);if(/handful|حفنه/.test(seg))return n*28;
+ if(/plate|bowl|طبق|glass|cup|كوبايه|كوب|pack|كيس|علبه|can(?![a-z])/.test(seg))return n*f.g;if(/slices?|pieces?|حته|حتت|قطع/.test(seg)&&!f.one)return n*Math.min(f.g,40);
+ return q?n*(f.one||f.g):f.g}
+function foodOf(text){const t=tidyFood(text),hits=[],used=[];const free=(a,b)=>!used.some(([x,y])=>a<y&&b>x);
+ for(const {f,re} of FOODRE)for(const m of t.matchAll(re))hits.push({f,a:m.index,b:m.index+m[0].length});for(const m of t.matchAll(SAND))hits.push({sand:1,a:m.index,b:m.index+m[0].length,two:/ين$/.test(m[0])});
+ const H=hits.sort((x,y)=>(y.b-y.a)-(x.b-x.a)).filter(h=>free(h.a,h.b)&&used.push([h.a,h.b])).sort((x,y)=>x.a-y.a);if(!H.some(h=>h.f||h.sand))return null;
+ let K=0,P=0,end=0;const names=[];const add=(f,g)=>{K+=f.k*g/100;P+=f.p*g/100},BREAD=FOODS.find(f=>f.w.startsWith('baladi')),segs=H.map((h,i)=>t.slice(i?H[i-1].b:0,h.a)),many=(s,d=1)=>{const m=/\d+(?:\.\d+)?/.exec(s);return Math.min(20,m?+m[0]:s.split(/[^a-z\u0621-\u064a]+/).map(x=>COUNTS[x]).filter(x=>x&&x!=1).at(-1)||d)};
+ for(let i=0;i<H.length;i++){const h=H[i],n=H[i+1],after1=t.slice(h.b,n?n.a:undefined),late=/^\s*\(?\s*(\d+(?:[.,]\d+)?)\s*(?:g|gm|grams?|ml|جرام|جم|slices?|pieces?)(?![a-z\u0621-\u064a])\)?/.exec(after1)?.[0]||'';if(late&&i+1<segs.length)segs[i+1]=segs[i+1].slice(late.length);if(/(?:without|no|بدون|من غير)\s*$/.test(segs[i]))continue;
+  if(h.sand){let c=many(segs[i],h.two?2:1),j=i;add(BREAD,90*c);let first=1;while(H[j+1]?.f&&(first?/^\s*(of|with|فيه|فيها|و)?\s*$/.test(segs[j+1]):/^\s*(and|with|و)\s*$/.test(segs[j+1])&&H[j+1].f.s)){const f=H[++j].f;add(f,(f.s||Math.min(f.g,50))*c);names.push(t.slice(H[j].a,H[j].b).trim());first=0}i=j;continue}
+  if(n?.sand&&/^\s*$/.test(segs[i+1])){const c=many(segs[i],n.two?2:1);add(BREAD,90*c);add(h.f,(h.f.s||Math.min(h.f.g,60))*c);names.push(t.slice(h.a,h.b).trim());i++;continue}
+  // breads that carry a filling already count once
+  add(h.f,amount(h.f,/\d/.test(segs[i])?segs[i]:segs[i]+' '+late));names.push(t.slice(h.a,h.b).trim())}
+ let rest=t;for(const h of [...H].sort((x,y)=>y.a-x.a))rest=rest.slice(0,h.a)+' '+rest.slice(h.b);const odd=[...new Set(rest.split(/[^a-z\u0621-\u064a']+/).filter(w=>w.length>2&&!FILL.test(w)&&COUNTS[w]==null))];
+ return names.length||K?{kcal:Math.round(K/10)*10,protein:Math.round(P),names,odd}:null}
+// what the person corrected or used before comes first, so it gets better with use
+function foodGuess(x){const n=x.t.trim().toLowerCase();if(!x.more){const o=Object.keys(days).sort().reverse().flatMap(k=>ateOn(k)).find(y=>y.k!=null&&y.t.trim().toLowerCase()==n);if(o)return{food:true,kcal:o.k,protein:o.p}}
+ const r=foodOf(x.t),m=x.more?foodOf(x.more):null,z=m&&m.names.length>=(r?.names.length||0)?m:r;if(!z){say('It is noted. I don’t know this food, so add the numbers with Change if you like.');return null}
+ if(z.odd.length&&!x.more)setTimeout(()=>say(`I counted ${z.names.slice(0,3).join(', ')||'the bread'}, but I don’t know “${z.odd.slice(0,3).join(' ')}”.`),50);return{food:true,kcal:z.kcal,protein:z.protein}}
+
+let cmeals=[];async function loadMeals(){cmeals=(await rows(LV.meals)).map(x=>({name:x.Meal||'',when:x.When||'',good:x['Good for']||'',portion:x.Portion||'',pro:+x['Protein (g, estimate)']||0})).filter(x=>x.name)}
+// Coach: answers from the saved rules, the plan and what was logged
+const HARDFOOD=/purg|vomit|throw(ing)? up|laxative|binge|starv|stop eating|not eat(ing)? (at all|anything)|don.?t (want to|deserve to) eat|punish|hate my body|انتقم|اجوع نفسي|ارجع الاكل/i,URGENT=/chest pain|faint|pass(ed)? out|can.?t breathe|trouble breathing|short(ness)? of breath|الم في صدري|اغم[يى]/i,BODYDOC=/pain|hurts?\b|injur|sprain|swollen|numb|dizz|period (stopp|is late|late|missing)|missed (my )?period|pregnan|medicine|medication|pill|supplement|creatine|fat burner|sick|fever|\bill\b|flu\b|وجع|بيوجع|دوخه|دايخه|عيان/i;
+const readable=l=>l.filter(Boolean).join('\n'),mealOk=m=>{const t=plain2(m.name+' '+(m.portion||'')),no=notes.coach.map(n=>/(?:don.?t|do not|never) (?:like|eat)s?|hate|dislike|allergic to/i.test(n.t)?plain2(n.t).split(/like|eat|hate|dislike|allergic to/).at(-1):'').join(' ').match(/[a-z\u0621-\u064a]{3,}/g)||[];return!no.some(w=>!/^(the|and|with|any|very|much|for|that|this)$/.test(w)&&t.includes(w.replace(/s$/,'')))};
+const mealLines=(f,n=3)=>{const l=cmeals.filter(mealOk).filter(f);const d=+key(now()).replace(/-/g,'');return l.length?[...Array(Math.min(n,l.length))].map((_,i)=>l[(d+i)%l.length]).map(m=>`- ${m.name}${m.pro?`, about ${m.pro} g protein`:''}`):[]};
+const workNow=()=>routine(dayName(),key(now()))[0],exLine=(x,n)=>`- ${x.name}, ${n?Math.min(n,x.sets):x.sets} sets of ${x.reps}`,isExam=()=>exams.some(x=>x.kind=='Final exam'&&ymd(x.when)==key(now()));
+function needText(){const kg=kgNow();if(!kg||!me2.h||!me2.age)return'I need your weight, height and age first. Add them in Progress, and I can work it out.';const r=10*kg+6.25*me2.h-5*me2.age-161,up=n=>(Math.round(n/50)*50).toLocaleString('en'),fl=Math.max(r,1500),soon=exams.some(x=>x.kind=='Final exam'&&left(x.when)>=0&&left(x.when)<=21);
+ return soon?`Eat normally until your exams are over. About ${up(r*1.4)} to ${up(r*1.6)} kcal keeps your weight where it is.\n\nAim for protein in each meal, about 100 to 120 g a day.`:`About ${up(Math.max(fl,r*1.5-450))} to ${up(Math.max(fl+200,r*1.5-250))} kcal a day, for losing fat slowly and keeping muscle.\n\n- Protein: about 100 to 120 g a day\n- Each meal: a palm of protein, one or two fists of vegetables, a cupped hand of carbs, a thumb of fat\n- A good week is 0.3 to 0.5 kg. If it goes faster, eat more.`}
+function weekText(){const D=lastDays(7),mv=moves.filter(x=>D.includes(x.when)),sl=D.map(d=>rec(d).sleep).filter(s=>s?.bed!=null&&s.up>s.bed),st=D.map(stepsOf).filter(Boolean),fd=D.map(ateOn).filter(l=>l.some(x=>x.p!=null)),en=D.map(d=>rec(d).energy).filter(x=>x!=null),avg=l=>l.reduce((a,b)=>a+b,0)/l.length,h=sl.length?avg(sl.map(s=>s.up-s.bed)):0,p=fd.length?avg(fd.map(l=>l.reduce((a,x)=>a+(x.p||0),0))):0,L=[];
+ if(mv.length)L.push(`- Moved ${mv.length} ${mv.length==1?'time':'times'}: ${[...new Set(mv.map(x=>x.name))].slice(0,4).join(', ')}`);if(sl.length)L.push(`- Slept about ${span(Math.round(h/5)*5)} a night, from ${sl.length} ${sl.length==1?'night':'nights'}`);if(st.length)L.push(`- About ${Math.round(avg(st)/100)*100} steps a day, from ${st.length} ${st.length==1?'day':'days'}`);if(fd.length)L.push(`- About ${Math.round(p)} g protein a day, from ${fd.length} logged ${fd.length==1?'day':'days'}`);if(en.length)L.push(`- Energy was low on ${en.filter(x=>!x).length} of ${en.length} days`);
+ if(!L.length)return'Nothing is logged for the last seven days, so I can’t judge it.\n\n**Next step:** log one thing today, your sleep or one meal.';
+ return`The last seven days, from what you logged:\n\n${L.join('\n')}\n\n**Next step:** ${sl.length&&h<420?'go to bed 30 minutes earlier tonight. Sleep is the weakest part.':fd.length&&p<90?'add one protein snack a day, such as yogurt or areesh cheese.':!mv.length?'one session or a 20 minute walk. The next planned one is enough.':'keep it the same this week. It is working.'}`}
+const BURNWORD=[[/easy jog|jog|run(ning)?\b|جري/i,3],[/brisk|fast walk/i,1],[/walk and run|run and walk/i,2],[/walk|مشي/i,0],[/weights|gym|lift/i,4],[/yoga|stretch|يوجا/i,5]];
+function coachSays(t){const q=tidyFood(t),kg=kgNow(),num1=+(/\d+/.exec(q)?.[0]||0);
+ if(HURT.test(t))return'You don’t have to carry this alone. Please talk to someone you trust today.\n\n- Egypt’s mental health line: 16328\n- If you are in danger now: 123, or the nearest hospital';
+ if(HARDFOOD.test(t))return'That sounds hard, and food should not feel like a punishment. I won’t give you numbers for this.\n\nPlease eat your next meal as normal, and talk to someone you trust and a doctor. Egypt’s mental health line is 16328.';
+ if(URGENT.test(t))return'Stop exercising and get medical help now. In Egypt, the ambulance number is 123.';
+ if(BODYDOC.test(t))return/supplement|creatine|pill|fat burner|medic/i.test(t)?'I don’t advise on medicines or supplements. Ask a doctor or pharmacist who knows your health. For the goals in your plan, sleep, protein from food and the workouts do most of the work.':/sore\b/i.test(t)&&!/sharp|joint/i.test(t)?SORE:'Rest that part today and skip any exercise that hurts.\n\n- Sharp pain, joint pain, or pain for more than a week: see a doctor or physiotherapist\n- Dizzy, always cold, exhausted, or your cycle changes: eat more and see a doctor\n- Ill: rest until you feel well. Your plan waits.';
+ if(/burn(ed|t)? off|make up for|too much (food|cake|chocolate)|ate too much/.test(q))return'Nothing to fix. One meal doesn’t matter, so go back to normal at the next one.\n\nA walk is fine if it feels good, but not as a punishment.';
+ if(/burn|حرق|احرق/.test(q)){if(!kg)return'I need your weight for that. Add it in Progress, then ask me again.';const w=BURNWORD.find(([r])=>r.test(q)),mn=+(/(\d+)\s*(?:min|دقيق)/.exec(q)?.[1]||0)||(/hour|ساعه/.test(q)?60*(+(/(\d+(?:\.\d+)?)\s*hour/.exec(q)?.[1]||0)||(/half an hour|نص ساعه/.test(q)?.5:1)):0),ex=(m,n)=>Math.round((m-1)*kg*n/600)*10;
+  if(w&&mn)return`About ${ex(BURN[w[1]][1],mn)} kcal extra for ${mn} minutes of ${BURN[w[1]][0].toLowerCase()}. It is an estimate and can be well off for one person.`;
+  if(num1>=50){if(isExam())return'Not today. It is an exam day, so rest and eat well.';if(isFasting())return'Not while you are fasting. Move in the evening, after iftar.';const n=Math.min(num1,300);return`${num1>300?'More than about 300 extra in a day takes recovery from your muscles, so I would stop at 300.':`For about ${n} kcal extra, choose one:`}\n\n${BURN.slice(0,4).map(([a,m])=>`- ${a}: about ${Math.round(n/((m-1)*kg)*12)*5} minutes`).join('\n')}\n\nYou can split it into two walks.`}
+  return'Tell me what you did and for how long, such as “walked 40 minutes”. Or tell me a number to burn. The Calories tab does both too.'}
+ const f=foodOf(t);if(f&&f.names.length&&/calorie|kcal|protein|how much|how many|سعر|كالوري|بروتين/.test(q))return`${f.names.join(', ')}: about ${f.kcal.toLocaleString('en')} kcal and ${f.protein} g protein, for a usual portion or the amount you wrote.${f.odd.filter(w=>!/calorie|kcal|protein|many|much|what|does|have|there|are|how|كام|سعر/.test(w)).length?' I could not count every word in it.':''}\n\nIt is an estimate. To save it, add it in Food.`;
+ if(/how (much|many).*(eat|calorie|protein)|calories.*(day|should|need)|protein.*(day|need|should)|اكل كام/.test(q))return needText();
+ if(/week|progress|doing/.test(q)&&/how|going|summary|review/.test(q))return weekText();
+ const w=workNow(),plan=w?planOf(w,key(now())):[];
+ if(/tired|exhaust|no energy|low energy|sleepy|didn.?t sleep|lazy|تعبان|مرهق/.test(q))return isExam()?'It is an exam day, so no workout. Eat, drink water and rest. After the exam, a short walk is plenty.':w&&plan.length?`Do the short version of ${w.name}. It counts as done:\n\n${plan.slice(0,3).map(x=>exLine(x,2)).join('\n')}\n\nStill tired after the first one? Stop there, and take a 20 minute walk or go to bed early.`:`Today has no gym session${w?` (${w.name} is planned)`:''}, so rest without guilt.\n\n- A 10 to 20 minute walk if you want to feel more awake\n- A real meal with protein\n- Bed 30 minutes earlier tonight`;
+ const when=/suhoor|sahoor|سحور/.test(q)?'Suhoor':/iftar|فطار رمضان/.test(q)?'Iftar':/exam/.test(q)?'Exam day':'';const tail=l=>l.length?`\n\nFrom your meals:\n\n${l.join('\n')}`:'';
+ if(/(eat|food|meal|snack|اكل).*(before|pre)|(before|pre).*(gym|workout|training|run)|قبل الجيم/.test(q))return`One to two hours before: carbs with some protein, and not much fat. If you have only 30 minutes, a banana or a few dates is enough.${tail(mealLines(m=>/snack|breakfast/i.test(m.when)&&m.pro<=30,3))}`;
+ if(/after.*(gym|workout|training|run)|post.?workout|بعد الجيم/.test(q))return`A normal meal within about two hours: a palm or a bit more of protein, a cupped hand or two of carbs, and vegetables.${tail(mealLines(m=>m.pro>=25,3))}`;
+ if(/what.*(eat|cook)|hungry|snack|meal idea|breakfast|lunch|dinner|suhoor|iftar|اكل ايه|جعان/.test(q)){const k=when||(/snack|hungry|جعان/.test(q)?'Snack':/breakfast|فطار/.test(q)?'Breakfast':/lunch|غدا/.test(q)?'Lunch':/dinner|عشا/.test(q)?'Dinner':now().getHours()<11?'Breakfast':now().getHours()<17?'Lunch':'Dinner'),l=mealLines(m=>new RegExp(k,'i').test((m.when||'')+' '+String(m.good||'')),3);return l.length?`${k} ideas from your meals:\n\n${l.join('\n')}\n\nThe recipes are in Food.`:`Build it like this: a palm of protein, one or two fists of vegetables, a cupped hand of carbs and a thumb of fat.${tail(mealLines(()=>1,3))}`}
+ if(/miss(ed)?|skipp/.test(q))return'Do it the next day if that day is free. If it isn’t, skip it and carry on with the plan. Never two sessions in one day.';
+ if(/machine|busy|taken|swap|instead of|replace|alternative/.test(q))return'Keep the same movement with other equipment:\n\n- Assisted pull-up: lat pulldown\n- Cable side raise: dumbbell side raise\n- Hip thrust: glute bridge with a weight\n- Seated row: one-arm dumbbell row\n- Leg curl: hamstring slides or a dumbbell deadlift';
+ if(/how heavy|which weight|what weight|heavier|how hard|effort|increase/.test(q))return'Choose a weight that leaves 1 to 3 good reps in you at the end of the set.\n\nWhen every set reaches the top of the rep range, add the smallest weight next time. At home, add reps first, then lower slowly, then pause.';
+ if(/rest (between|time)|how long.*rest/.test(q))return'Two to three minutes on the big lifts, and 60 to 90 seconds on the small ones.';
+ if(/stuck|plateau|not (losing|growing|getting)|same weight/.test(q))return'Check three things first: sleep, protein, and enough rest between sets. If all three were fine for three sessions, change one thing only: one more rep, or a slower way down.\n\nFor body weight, look at four weeks, not one day.';
+ if(/belly|spot|hip dips?|love handles|waist/.test(q)&&/lose|fat|reduce|rid|smaller|fix/.test(q))return'You can’t choose where fat comes off. Slow fat loss, plus a stronger back and shoulders, is what makes the waist look smaller.'+(/hip/.test(q)?'\n\nHip dips are mostly bone shape. Stronger glutes can soften the look, but not remove it.':'');
+ if(/cardio|every ?day|how often|how many (days|times)/.test(q))return'Walking every day is fine. For running, keep to what your plan says, with an easy day between runs. Lifting days are for muscle, so don’t swap them for cardio.';
+ if(/\bsore\b|soreness/.test(q))return SORE;
+ if(/water|drink|مياه/.test(q))return'Drink when you are thirsty, plus a glass with each meal and one or two around training. Pale yellow urine means you are fine.';
+ if(/workout|exercise|train|gym|session|تمرين/.test(q)&&/today|now|what|which|next|النهارده/.test(q)){if(isExam())return'Nothing today. It is an exam day, so rest and eat well.';if(w)return`${w.name}${w.time?`, ${w.time}`:''}:\n\n${plan.length?plan.map(x=>exLine(x)).join('\n'):w.note||'Open it in Workout.'}`;const nx=[1,2,3,4,5,6].map(i=>[after(key(now()),i),routine(dayName(after(key(now()),i)),after(key(now()),i))[0]]).find(x=>x[1]);return`No session today, so rest is the plan.${nx?` The next one is ${nx[1].name} on ${nice(nx[0])}.`:''}`}
+ return null}
+const SORE='Soreness for a day or two is normal. Keep moving gently: a walk, or the exercises that use other muscles.\n\nIf it is sharp, in a joint, or lasts more than a week, see a doctor or physiotherapist.';
+
+// Stylist: outfits from the saved clothes, what goes with one piece, and what is missing
+function styleSays(t){const T=k=>closet.filter(c=>c.k==k),q=plain2(t);
+ if(/missing|should i buy|need to buy|gaps?\b|ناقص/.test(q)){if(!closet.length)return'Your wardrobe here is empty, so I can’t tell yet. Add the five things you wear most in My clothes.';const none=CTYPES.slice(0,7).filter(k=>!T(k).length),calm=k=>T(k).some(c=>CALM.includes(ink1((c.c+' '+c.t).toLowerCase())||''));const L=none.map(k=>`- ${k}: nothing saved yet`);for(const k of ['Bottom','Layer','Hijab','Shoes'])if(T(k).length&&!calm(k))L.push(`- ${k}: a calm colour, such as black, cream or brown, so your bright pieces have something quiet beside them`);
+  return L.length?`From what you saved here:\n\n${L.slice(0,4).join('\n')}\n\nIf you own these already, just add them. Buy only what goes with three things you have.`:'Nothing important. You have every part of an outfit, and calm colours to hold it together. Wear what you have in new pairs.'}
+ if(closet.length>2){const words=q.match(/[a-z\u0621-\u064a]{3,}/g)||[],must=/goes? with|wear with|match|style my|with my|البس مع/.test(q)?closet.map(c=>[c,plain2(c.t).split(/\s+/).filter(w=>words.includes(w)).length]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1])[0]?.[0]:null;
+  if(must||/outfit|wear|something|dress|look\b|university|uni\b|dinner|party|wedding|warm|casual|البس|لبس|طقم/.test(q)){if(makeOutfit(t,must))return true;return`I need at least a top and a bottom, or a dress or abaya, to finish an outfit. Add them in My clothes.`}}
+ else if(/outfit|wear|something|look\b|university|dinner|warm|casual|البس|لبس/.test(q)){const l=todayLook();return l?`Your wardrobe here has too few pieces, so here is an idea from your look book, ${txt(l.Look||'today’s look')}:\n\n${txt(l['Wear this'])}\n\nAdd a few of your own clothes in My clothes, and I’ll use those.`:'Add a few clothes in My clothes first. Five is enough to start.'}
+ if(/colou?rs?|goes? with|match|لون/.test(q)){const C=[['navy','cream, white, light blue, camel, burgundy'],['burgundy','cream, camel, black, grey, navy'],['green|olive','cream, brown, camel, gold, white'],['brown|chocolate','cream, light blue, pink, gold, white'],['pink|rose','brown, grey, cream, burgundy, navy'],['blue','white, brown, camel, grey, cream'],['black','everything; add gold or one bright detail'],['red','cream, black, navy, camel'],['purple|lilac','grey, cream, navy, silver'],['grey|gray','white, burgundy, pink, navy'],['yellow|mustard','navy, white, grey, brown'],['beige|cream|camel','brown, white, navy, burgundy, green']].find(([w])=>new RegExp(`\\b(${w})\\b`).test(q));return C?`${C[0].split('|')[0].replace(/^./,x=>x.toUpperCase())} goes well with ${C[1]}.\n\nKeep one strong colour, and let the rest stay calm.`:'Keep one strong colour and let the rest stay calm: cream, black, brown, grey or navy. One pattern at a time.'}
+ return null}
+// something lasting that was said is kept as a note
+function learnFrom(k,t){const m=/\bremember(?: that)? (.{4,160})/i.exec(t)?.[1]||(/^(?:.*?[.!] )?(i(?: am|’m|'m)? ?(?:really )?(?:don.?t like|hate|love|prefer|allergic to|never eat|never wear|can.?t eat).{2,120}?)(?:[.!?]|$)/i.exec(t)?.[1])||'';const s=m.trim();if(!s||notes[k].some(n=>n.t.toLowerCase()==s.toLowerCase()))return'';notes[k]=[...notes[k],{t:s,d:key(now())}].slice(-80);keepDoc('meta/notes-'+k,{items:notes[k]});return s}
+let lastLocal={};
+async function answerHere(k,t){if(k=='coach')await loadMeals().catch(()=>{});const learnt=learnFrom(k,t);let a=k=='coach'?coachSays(t):styleSays(t);if(a===true){lastLocal[k]=t;return true}if(!a&&learnt)a='I’ll remember that.';if(!a)return false;
+ lastLocal[k]=HURT.test(t)||HARDFOOD.test(t)||URGENT.test(t)?'':t;talk[k].push({r:'me',t,at:Date.now()},{r:'claude',t:a,at:Date.now()});talk[k]=talk[k].slice(-40);keepDoc('chats/'+k,{turns:talk[k]});paintShelf(true);const m=[...$('talk').querySelectorAll('.mine')].at(-1);if(m)$('shelf').scrollTop=Math.max(0,m.offsetTop-90);return true}
+$('sbody').addEventListener('click',e=>{const b=e.target.closest('[data-deeper]');if(b){const k=chatOf();sendTalk(k,lastLocal[k],true);lastLocal[k]=''}});
+
 
 // ---- on-device edition: what replaces the parts that needed Claude or Notion
 
@@ -855,7 +1097,7 @@ function questionFor(k,t){return`${GUIDE[k]||''}\n\nUse plain sentences and shor
 const SHORT='Planner answer',iphone=/iPhone|iPad/.test(navigator.userAgent),direct=()=>iphone&&localStorage.getItem('shortcut')=='1';let sent='';
 async function toClaude(text){sent=text;let ok=false;try{await navigator.clipboard.writeText(text);ok=true}catch(e){}if(ok&&direct())location.href='shortcuts://run-shortcut?name='+encodeURIComponent(SHORT)+'&input=clipboard';return ok}
 const bringBtn='<button class="main" data-bringin="1">Bring the answer in</button>',setupHint=()=>iphone&&!direct()?'<button class="link" data-setup1="1">Get answers here without pasting</button>':'';
-async function sendTalk(k,t){if(!t)return;if(k=='stylist'&&/make me an outfit|from my clothes/i.test(t)&&closet.length>2&&makeOutfit(t))return;
+async function sendTalk(k,t,out){if(!t)return;if(!out&&await answerHere(k,t))return;
  waiting[k]=t;const ok=await toClaude(questionFor(k,t));paintShelf(true);$('shelf').scrollTop=$('talk').offsetHeight;say(!ok?'I couldn’t copy it. Tap Copy again.':direct()?'Asking Claude. Come back when it says it is done.':'Copied. Now open Claude and paste it.')}
 function keepAnswer(k,text){const q=waiting[k]||'',o=k=='stylist'?tagged(text,'OUTFIT').map(x=>{const [n,p]=x.includes('|')?x.split('|'):['',x];return{n:n.trim().slice(0,60),p:[...new Set(p.split(/[,\s]+/).filter(i=>closet.some(c=>c.id==i)))]}}).filter(x=>x.p.length).slice(0,3):[];
  if(q)talk[k].push({r:'me',t:q,at:Date.now()});talk[k].push({r:'claude',t:clean(text)||'Here it is.',at:Date.now(),...(o.length?{o}:{})});talk[k]=talk[k].slice(-40);delete waiting[k];keepDoc('chats/'+k,{turns:talk[k]});
@@ -864,18 +1106,18 @@ const waitCard=()=>`<div class="soft">${direct()?`<b>Claude is answering.</b><p>
 function chatView(k){const C=CHAT[k],l=talk[k],n=notes[k],w=waiting[k];
  return`${k=='stylist'?`<div class="row"><button class="main" data-quick="Make me an outfit for today">Make me an outfit</button></div>`:''}<div id="talk">${l.length||w?'':`<div class="soft"><p>${C.hi}</p></div>`}${l.map((m,i)=>m.r=='me'?`<div class="mine" dir="auto">${esc(m.t)}</div>`:`<div class="theirs page">${blocks(m.t.split('\n'),{lock:1})}${(m.o||[]).map((o,j)=>outfit(o,i,j)).join('')}</div>`).join('')}${w?`<div class="mine" dir="auto">${esc(w)}</div>`:''}</div>
  ${w?waitCard(k)+`<form data-sf="answer" data-k="${k}"><textarea name="t" rows="3" maxlength="12000" dir="auto" placeholder="Paste the answer here" aria-label="Claude’s answer"></textarea><div class="row"><button class="main">Keep the answer</button><button type="button" class="link" data-nowait="1">Never mind</button></div></form>`
- :`${!l.length?`<div class="chips">${C.q.map(q=>`<button data-quick="${esc(q)}">${esc(q)}</button>`).join('')}</div>`:''}<form data-sf="talk" data-k="${k}"><textarea name="t" rows="2" maxlength="3000" dir="auto" placeholder="${C.ph}" aria-label="${C.ph}"></textarea><div class="row"><button class="main">${direct()?'Ask':'Copy my question'}</button>${setupHint()}</div><p class="hint">It goes to your own Claude account, with what you logged here${k=='coach'?', such as food, sleep and weight':''}. A free account has a limit on messages.</p></form>`}
+ :`${!l.length?`<div class="chips">${C.q.map(q=>`<button data-quick="${esc(q)}">${esc(q)}</button>`).join('')}</div>`:''}<form data-sf="talk" data-k="${k}"><textarea name="t" rows="2" maxlength="3000" dir="auto" placeholder="${C.ph}" aria-label="${C.ph}"></textarea><div class="row"><button class="main">Ask</button>${lastLocal[k]&&l.length?'<button type="button" class="link" data-deeper="1">Ask Claude about this too</button>':''}</div><p class="hint">I answer here first, without internet. If I don’t know, I get your question ready for Claude, with what you logged${k=='coach'?', such as food, sleep and weight':''}. The free plan is enough, with a limit on messages. Nothing is sent until you do it.</p></form>`}
  <details><summary>What I remember about you${n.length?` (${n.length})`:''}</summary>${n.length?`<ul class="list">${n.map((x,i)=>`<li><span dir="auto">${esc(x.t)}</span><button class="link" data-forget="${i}" aria-label="Forget: ${esc(x.t)}">Forget</button></li>`).join('')}</ul>`:'<p class="hint">Nothing yet.</p>'}<form data-sf="note2" data-k="${k}"><div class="row nw"><input type="text" name="t" maxlength="200" autocomplete="off" placeholder="Something to remember" aria-label="Something to remember"><button>Keep</button></div></form>${l.length?'<div class="row"><button class="link" data-fresh="1">Clear this chat, keep the notes</button></div>':''}</details>${k=='coach'?'<p class="hint">Calorie numbers are estimates. For pain, illness or medicine, ask a doctor.</p>':''}`}
 
 // Stylist: an outfit from the saved clothes, by simple colour rules
 const CALM=['#2c2a2e','#f3ead9','#fbfbf9','#dcc7a8','#c39a6b','#a69283','#4d372d','#5b3b2e','#7a5440','#a4673a','#cfa14e','#b9b6b0'],PATT=/polka|dot|strip|check|plaid|floral|print|pattern|paisley|flower/i;
-function makeOutfit(t){const T=k=>closet.filter(c=>c.k==k),recent=new Set(worn.filter(w=>w.d>=after(key(now()),-6)).flatMap(w=>w.p)),m=now().getMonth(),cold=/warm|cold/i.test(t)||m<3||m>10,dressy=/dinner|evening|wedding|party/i.test(t),one=l=>l[Math.random()*l.length|0],hue=c=>ink1((c.c+' '+c.t).toLowerCase())||'';
- let best=null,top=-99;for(let i=0;i<150;i++){const dress=T('Dress or abaya').length&&(Math.random()<.4||!T('Top').length||!T('Bottom').length),p=(dress?[one(T('Dress or abaya'))]:[one(T('Top')),one(T('Bottom'))]).concat([one(T('Hijab')),one(T('Shoes')),cold||Math.random()<.4?one(T('Layer')):null,one(T('Bag')),one(T('Jewellery and details'))]).filter(Boolean);
+function makeOutfit(t,must){const T=k=>closet.filter(c=>c.k==k),recent=new Set(worn.filter(w=>w.d>=after(key(now()),-6)).flatMap(w=>w.p)),m=now().getMonth(),cold=/warm|cold/i.test(t)||m<3||m>10,dressy=/dinner|evening|wedding|party/i.test(t),one=l=>must&&l.includes(must)?must:l[Math.random()*l.length|0],hue=c=>ink1((c.c+' '+c.t).toLowerCase())||'';
+ let best=null,top=-99;for(let i=0;i<150;i++){const dress=must?.k=='Dress or abaya'||!/^(Top|Bottom)$/.test(must?.k)&&T('Dress or abaya').length&&(Math.random()<.4||!T('Top').length||!T('Bottom').length),p=(dress?[one(T('Dress or abaya'))]:[one(T('Top')),one(T('Bottom'))]).concat([one(T('Hijab')),one(T('Shoes')),/warm|cold/i.test(t)||must?.k=='Layer'||Math.random()<(cold?.8:.4)?one(T('Layer')):null,one(T('Bag')),one(T('Jewellery and details'))]).filter(Boolean);
   if(!dress&&!(T('Top').length&&T('Bottom').length))return false;const loud=[...new Set(p.map(hue).filter(h=>h&&!CALM.includes(h)))],pat=p.filter(c=>PATT.test(c.t)).length;let s=Math.random()*1.5-(loud.length>1?(loud.length-1)*3:0)+(loud.length==1?1:0)-(pat>1?(pat-1)*3:0)+(pat==1?.7:0)-p.filter(c=>recent.has(c.id)).length*1.2;
   for(const c of p){const x=c.t.toLowerCase();if(dressy)s+=/satin|silk|heel|dress|gold|velvet/.test(x)?1:/sneaker|trainer|jean|hoodie/.test(x)?-2:0;else s+=/sneaker|flat|loafer|boot|jean/.test(x)?.5:/heel|satin/.test(x)?-.6:0;if(/sport|gym|legging/.test(x))s-=3}
   if(s>top){top=s;best={p,loud,pat}}}
  if(!best)return false;const star=best.p.find(c=>best.loud.includes(hue(c))),dot=best.p.find(c=>PATT.test(c.t)),miss=['Hijab','Shoes'].filter(k=>!T(k).length);
- talk.stylist.push({r:'me',t,at:Date.now()},{r:'claude',at:Date.now(),t:(star?`The ${star.t.toLowerCase()} is the one strong colour, and everything else stays calm around it.`:dot?`The ${dot.t.toLowerCase()} does the talking, so the rest stays plain.`:'Quiet colours together look rich. Add one detail that you love.')+(miss.length?`\n\nAdd your ${miss.join(' and ').toLowerCase()} to My clothes, and I can finish the look.`:''),o:[{n:dressy?'For the evening':'For today',p:best.p.map(c=>c.id)}]});
+ talk.stylist.push({r:'me',t,at:Date.now()},{r:'claude',at:Date.now(),t:(best.loud.length>1?'These colours speak up together, so I kept the rest quiet.':star?`The ${star.t.toLowerCase()} is the one strong colour, and everything else stays calm around it.`:dot?`The ${dot.t.toLowerCase()} does the talking, so the rest stays plain.`:'Quiet colours together look rich. Add one detail that you love.')+(miss.length?`\n\nAdd your ${miss.join(' and ').toLowerCase()} to My clothes, and I can finish the look.`:''),o:[{n:dressy?'For the evening':'For today',p:best.p.map(c=>c.id)}]});
  talk.stylist=talk.stylist.slice(-40);keepDoc('chats/stylist',{turns:talk.stylist});paintShelf(true);$('shelf').scrollTop=1e6;return true}
 
 // Coach: estimates worked out here. MET values: 2024 Adult Compendium, pacompendium.com
@@ -891,7 +1133,7 @@ function numbersView(){const kg=kgNow(),k=key(now()),ex=exams.some(x=>x.kind=='F
 
 // lists that have no part of their own, opened from a page
 for(const [t,n,f] of [['tasks','All my tasks',r=>[r.Status=='To do'?'':r.Status,at(r,'Do on')&&nice(at(r,'Do on'))]],['goals','All my goals',r=>[r.Horizon,at(r,'Target date')&&nice(at(r,'Target date'))]]]){const k='list_'+t;TOP[k]=n;PARTVIEW[k]=()=>{const l=got[k];rows(t).then(r=>{const o=JSON.stringify(got[k]);got[k]=r;if(o!=JSON.stringify(r)&&here()?.k==k)paintShelf()});return l?ul(l.map(r=>item1(pid(r.url),titled(r,TITLES[t]),f(r).filter(Boolean).join(', ')))):wait}}
-PARTVIEW.setup1=()=>`<p>Make this shortcut once, about three minutes. Then your question goes to Claude and the answer comes back here, with no typing or pasting in between.</p><ol class="how"><li>Install the Claude app and sign in.</li><li>Open the <b>Shortcuts</b> app and tap <b>+</b>.</li><li>Tap the name at the top, choose Rename, and write exactly <b>${SHORT}</b></li><li>Search for <b>Get Clipboard</b> and add it.</li><li>Search for <b>Ask Claude</b> and add it. In its message box, choose <b>Clipboard</b>.</li><li>Search for <b>Copy to Clipboard</b> and add it. It should say the response from Claude.</li><li>Search for <b>Show Notification</b>, add it, and write: Your answer is ready.</li><li>Tap Done.</li></ol><div class="row"><button class="main" data-gotit="1">I made it</button>${direct()?'<button class="link" data-gotit="">Turn it off</button>':''}</div><p class="hint">It uses your own Claude account and counts as a message there. The first time, your iPhone may ask you to allow it.</p>`;TOP.setup1='Answers from Claude';
+PARTVIEW.setup1=()=>`<p>Make this shortcut once, about three minutes. Then your question goes to Claude and the answer comes back here, with no typing or pasting in between.</p><ol class="how"><li>Install the Claude app and sign in.</li><li>Open the <b>Shortcuts</b> app and tap <b>+</b>.</li><li>Tap the name at the top, choose Rename, and write exactly <b>${SHORT}</b></li><li>Search for <b>Get Clipboard</b> and add it.</li><li>Search for <b>Ask Claude</b> and add it. In its message box, choose <b>Clipboard</b>.</li><li>Search for <b>Copy to Clipboard</b> and add it. It should say the response from Claude.</li><li>Search for <b>Show Notification</b>, add it, and write: Your answer is ready.</li><li>Tap Done.</li></ol><div class="row"><button class="main" data-gotit="1">I made it</button>${direct()?'<button class="link" data-gotit="">Turn it off</button>':''}</div><p class="hint">It uses your own Claude account and counts as a message there. The first time, your iPhone may ask you to allow it.</p><details><summary>Without Claude, on a newer iPhone</summary><p>With Apple Intelligence (iPhone 15 Pro, iPhone 16 or later), make the same shortcut but add <b>Use Model</b> in place of Ask Claude. Choose <b>On-Device</b>, and nothing leaves your phone, or <b>Cloud</b> for better answers from Apple’s servers. It needs no account from another company.</p></details>`;TOP.setup1='Answers from Claude';
 
 // Things I like: the shortcut puts the whole list on the clipboard, and only what is new here is added
 function likesIn(text){const L=[];for(const line of unwrap(text).replace(/^\uFEFF/,'').split(/\r\n|[\n\r\u2028\u2029]/)){if(/^\s*(Style|Food|Health|Learn|Other):(\s|$)/.test(line))L.push(line.trim());else if(L.length&&line.trim())L[L.length-1]+=' '+line.trim()}return L}
@@ -916,7 +1158,7 @@ const DAYOF={tasks:'Do on',exams:'Date',jobs:'Deadline',dates:'Date',moves:'Star
 function changer(p){if(p.lock||/^[ab]{8}/.test(p.id))return'';const d=DAYOF[p.src];return`<details class="changer"><summary>Change this page</summary><form data-sf="page"><label>Name<input type="text" name="n" maxlength="200" value="${esc(p.title)}"></label>${d?`<label>${d}<input type="date" name="d" value="${esc(at(p.props,d)||'')}"></label>`:''}${p.src=='moves'?`<label>Ends on<input type="date" name="d2" value="${esc(at(p.props,'Ends on')||'')}"></label>`:''}<label>Text<textarea name="t" rows="10" dir="auto">${esc(p.md)}</textarea></label><div class="row"><button class="main">Save</button><button type="button" class="link" data-remove="1">Remove this page</button></div></form></details>`}
 const fresh=async()=>{for(const k in cache)delete cache[k];loaded.plan=loaded.week=loaded.goals=loaded.life=false;plans=null;await Promise.all([sync(),getPlans(),lifeData()]).catch(()=>{});if(here())await enter(here(),true)};
 $('sbody').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset,k=chatOf();
- if(d.recopy)atFaith()?askMore():sendTalk(k,waiting[k]);else if(d.askmore)askMore();else if(d.setup1)show({k:'setup1'});else if(d.gotit!=null){d.gotit?localStorage.setItem('shortcut','1'):localStorage.removeItem('shortcut');back1();say(d.gotit?'Great. Your questions go straight to Claude now.':'Turned off.')}
+ if(d.recopy)atFaith()?askMore():sendTalk(k,waiting[k],true);else if(d.askmore)askMore();else if(d.setup1)show({k:'setup1'});else if(d.gotit!=null){d.gotit?localStorage.setItem('shortcut','1'):localStorage.removeItem('shortcut');back1();say(d.gotit?'Great. Your questions go straight to Claude now.':'Turned off.')}
  else if(d.bringin){let t='';try{t=(await navigator.clipboard.readText()).trim()}catch(x){return say('Hold in the box below, choose Paste, then keep the answer.')}if(!t||t==sent.trim())return say('The answer isn’t there yet. Give it a moment.');atFaith()?keepProof(t):keepAnswer(k,t)}else if(d.nowait){more1=null;delete waiting[k];paintShelf(true)}else if(d.burn!=null){burnK=+d.burn;paintShelf()}else if(d.goalburn){burnT=burnT==+d.goalburn?0:+d.goalburn;paintShelf()}
  else if(d.remove){const id=here()?.id;if(!id)return;const back=await own.remove(id);delete pages[id];back1();await fresh();say('Removed.',async()=>{await back();fresh()})}});
 $('sbody').addEventListener('submit',async e=>{const f=e.target,k=f.dataset.k,t=(f.elements.t?.value||'').trim(),done=()=>{document.activeElement?.blur();f.querySelectorAll('input,textarea').forEach(x=>{x.defaultValue=x.value})};
